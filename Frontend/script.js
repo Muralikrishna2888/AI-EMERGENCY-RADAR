@@ -492,15 +492,17 @@ function monitorGlassSound() {
   const rms = Math.sqrt(sum / glassBuffer.length);
   const level = Math.min(100, Math.round(rms * 250));
 
+ if (level > 35 && Date.now() - glassLastEvent > 5000) {
+  glassLastEvent = Date.now();
+}
+
+if (Date.now() - glassLastEvent < 2000) {
+  glassMessage.textContent =
+    "POSSIBLE LOUD SOUND DETECTED (DEMO ONLY).";
+} else {
   glassMessage.textContent =
     "Microphone active. Sound level: " + level + "%";
-
-  if (level > 35 && Date.now() - glassLastEvent > 5000) {
-    glassLastEvent = Date.now();
-
-    glassMessage.textContent =
-      "POSSIBLE LOUD SOUND DETECTED (DEMO ONLY).";
-  }
+}
 
   glassCheckFrame = requestAnimationFrame(monitorGlassSound);
 }
