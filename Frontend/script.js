@@ -718,13 +718,15 @@ window.addEventListener("load", () => {
               banner.textContent =
                 "SOS SENT SUCCESSFULLY!";
               banner.classList.remove("sos-active");
+              banner.classList.add("sos-sent");
             }
           }
 
           if (receivedAlerts.length > 0) {
             if (banner) {
               banner.textContent =
-                "NEW SOS ALERT RECEIVED!";
+            "NEW SOS ALERT RECEIVED!";
+              banner.classList.remove("sos-sent");
               banner.classList.add("sos-active");
             }
 
