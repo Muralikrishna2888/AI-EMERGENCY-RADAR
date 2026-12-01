@@ -405,14 +405,25 @@ updateConnection();
 showAlerts();
 
 systemStatus.textContent = "Connecting to Firebase...";
-setTimeout(() => {
-  if (window.firebaseDB && window.fbRef && window.fbOnValue) {
+window.addEventListener("load", () => {
+  if (!window.firebaseReady) return;
+
+  window.firebaseReady.then((isConnected) => {
+    if (!isConnected || !window.firebaseDB || !window.fbRef || !window.fbOnValue) return;
+
     const liveRef = window.fbRef(window.firebaseDB, "demoAlerts");
-    window.fbOnValue(liveRef, (snapshot) => {
-      const data = snapshot.val();
-      if (!data) return;
-      alerts = Object.values(data).reverse().slice(0, 10);
-      showAlerts();
-    });
-  }
-}, 2000);
+    window.fbOnValue(
+      liveRef,
+      (snapshot) => {
+        const data = snapshot.val();
+        if (!data) return;
+
+        alerts = Object.values(data).reverse().slice(0, 10);
+        showAlerts();
+      },
+      (error) => {
+        console.error("Firebase read error:", error);
+      }
+    );
+  });
+});
