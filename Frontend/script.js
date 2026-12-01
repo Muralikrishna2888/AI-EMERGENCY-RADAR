@@ -1,7 +1,13 @@
 // ==========// AI EMERGENCY RADAR // Main JavaScript// =========
 
 const $ = (id) => document.getElementById(id);
+const radarClientId =
+  localStorage.getItem("radarClientId") ||
+  (crypto.randomUUID
+    ? crypto.randomUUID()
+    : "device-" + Date.now() + "-" + Math.random());
 
+localStorage.setItem("radarClientId", radarClientId);
 const connectionText = $("connectionText");
 const internetStatus = $("internetStatus");
 const systemStatus = $("systemStatus");
