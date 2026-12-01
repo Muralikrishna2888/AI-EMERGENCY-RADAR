@@ -17,175 +17,6 @@
     <h2>AI EMERGENCY RADAR</h2>
     <span id="connectionText">CHECKING...</span>
   </header>
-
-  <main>
-
-    <section class="hero">
-      <p>SMART EMERGENCY DETECTION SYSTEM</p>
-      <h1>Safety Through Intelligence</h1>
-      <p>Detect. Alert. Protect.</p>
-    </section>
-
-    <section class="panel">
-      <h2>System Status</h2>
-      <p id="internetStatus">Internet: Checking...</p>
-      <p id="systemStatus">System: Ready</p>
-    </section>
-
-    <section class="panel" id="judgeReceiverPanel">
-      <h2>Live Radar Receiver (Judge / Second Phone)</h2>
-      <p id="receiverBanner" style="color:#00e6a0;font-weight:bold;">
-        Listening for live demo SOS alerts...
-      </p>
-      <button id="enableAudioBtn">ENABLE SIREN AUDIO ON THIS PHONE</button>
-      <button id="stopAlarmBtn" style="display:none;background:#e51d3d;">
-        STOP SIREN &amp; ACKNOWLEDGE ALERT
-      </button>
-    </section>
-
-    <section class="panel">
-      <h2>Manual SOS</h2>
-      <p>Science Fair Test Mode</p>
-      <button id="sosButton">TRIGGER TEST SOS</button>
-    </section>
-
-    <section class="panel">
-      <h2>Automatic Detection</h2>
-
-      <p id="detectionStatus">Detection: OFF</p>
-
-      <button id="startDetection">START MONITORING</button>
-
-      <button id="simulateEmergency">
-        SIMULATE EMERGENCY
-      </button>
-
-      <button id="cancelAlert">CANCEL ALERT</button>
-
-      <p id="detectionMessage">
-        Waiting for activation.
-      </p>
-    </section>
-
-    <section class="panel">
-      <h2>Voice Detection</h2>
-
-      <p id="voiceStatus">Microphone: OFF</p>
-
-      <button id="startVoice">
-        START VOICE DETECTION
-      </button>
-
-      <button id="stopVoice">
-        STOP VOICE DETECTION
-      </button>
-
-      <p id="voiceMessage">
-        Waiting for microphone permission.
-      </p>
-    </section>
-
-<section class="panel">
-  <h2>Glass Break Detection</h2>
-
-  <p id="glassStatus">Sound Detection: OFF</p>
-
-  <button id="startGlassDetection">
-    START SOUND DETECTION
-  </button>
-
-  <button id="stopGlassDetection">
-    STOP SOUND DETECTION
-  </button>
-
-  <p id="glassMessage">
-    Waiting for microphone permission.
-  </p>
-</section>
-    
-<section class="panel">
-  <h2>GPS LOCATION</h2>
-
-  <p id="locationStatus">
-    Location: Not Requested
-  </p>
-
-  <button id="getLocationBtn">
-    GET MY LOCATION
-  </button>
-
-  <p id="locationDetails">
-    Waiting for location permission.
-  </p>
-</section>
-    
-    <section class="panel">
-      <h2>Recent Alerts</h2>
-      <div id="alertList">No alerts yet.</div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>AI EMERGENCY RADAR</p>
-    <p>Science Fair Project | Demo Mode</p>
-  </footer>
-
-  <script src="./script.js"></script>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
- import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
-  
-  const firebaseConfig = {
-    apiKey: "AIzaSyDAOcO7T0wsIysBAQtli_Zu08aNERp5Kt4",
-    authDomain: "ai-emergency-radar.firebaseapp.com",
-    databaseURL: "https://ai-emergency-radar-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "ai-emergency-radar",
-    storageBucket: "ai-emergency-radar.firebasestorage.app",
-    messagingSenderId: "15467079846",
-    appId: "1:15467079846:web:1c62620c4bc6cc71202c67"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const database = getDatabase(app);
-  window.firebaseAuth = auth;
-  window.firebaseDB = database;
-  window.fbRef = ref;
-  window.fbPush = push;
-  window.fbSet = set;
-  window.fbOnValue = onValue;
-  
-window.firebaseReady = signInAnonymously(auth)
-  .then(() => {
-    console.log("Firebase Authentication Connected");
-
-    document.getElementById("systemStatus").textContent =
-      "System: Firebase Connected";
-    window.dispatchEvent(new Event("firebase-ready"));
-    return true;
-  })
-  .catch(error => {
-    console.error("Firebase Auth Error:", error);
-
-    document.getElementById("systemStatus").textContent =
-      "System: Firebase Connection Failed";
-    window.dispatchEvent(new Event("firebase-ready"));
-    return false;
-  });
-</script>
-  
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker
-          .register("./service-worker.js")
-          .catch(error => console.error(error));
-      });
-    }
-  </script>
   
 <!-- OFFLINE SOS MODULE -->
 
@@ -379,6 +210,176 @@ try {
 </script>
 
 <!-- END BLUETOOTH DEVICE SCAN -->
+  <main>
+
+    <section class="hero">
+      <p>SMART EMERGENCY DETECTION SYSTEM</p>
+      <h1>Safety Through Intelligence</h1>
+      <p>Detect. Alert. Protect.</p>
+    </section>
+
+    <section class="panel">
+      <h2>System Status</h2>
+      <p id="internetStatus">Internet: Checking...</p>
+      <p id="systemStatus">System: Ready</p>
+    </section>
+
+    <section class="panel" id="judgeReceiverPanel">
+      <h2>Live Radar Receiver (Judge / Second Phone)</h2>
+      <p id="receiverBanner" style="color:#00e6a0;font-weight:bold;">
+        Listening for live demo SOS alerts...
+      </p>
+      <button id="enableAudioBtn">ENABLE SIREN AUDIO ON THIS PHONE</button>
+      <button id="stopAlarmBtn" style="display:none;background:#e51d3d;">
+        STOP SIREN &amp; ACKNOWLEDGE ALERT
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>Manual SOS</h2>
+      <p>Science Fair Test Mode</p>
+      <button id="sosButton">TRIGGER TEST SOS</button>
+    </section>
+
+    <section class="panel">
+      <h2>Automatic Detection</h2>
+
+      <p id="detectionStatus">Detection: OFF</p>
+
+      <button id="startDetection">START MONITORING</button>
+
+      <button id="simulateEmergency">
+        SIMULATE EMERGENCY
+      </button>
+
+      <button id="cancelAlert">CANCEL ALERT</button>
+
+      <p id="detectionMessage">
+        Waiting for activation.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Voice Detection</h2>
+
+      <p id="voiceStatus">Microphone: OFF</p>
+
+      <button id="startVoice">
+        START VOICE DETECTION
+      </button>
+
+      <button id="stopVoice">
+        STOP VOICE DETECTION
+      </button>
+
+      <p id="voiceMessage">
+        Waiting for microphone permission.
+      </p>
+    </section>
+
+<section class="panel">
+  <h2>Glass Break Detection</h2>
+
+  <p id="glassStatus">Sound Detection: OFF</p>
+
+  <button id="startGlassDetection">
+    START SOUND DETECTION
+  </button>
+
+  <button id="stopGlassDetection">
+    STOP SOUND DETECTION
+  </button>
+
+  <p id="glassMessage">
+    Waiting for microphone permission.
+  </p>
+</section>
+    
+<section class="panel">
+  <h2>GPS LOCATION</h2>
+
+  <p id="locationStatus">
+    Location: Not Requested
+  </p>
+
+  <button id="getLocationBtn">
+    GET MY LOCATION
+  </button>
+
+  <p id="locationDetails">
+    Waiting for location permission.
+  </p>
+</section>
+    
+    <section class="panel">
+      <h2>Recent Alerts</h2>
+      <div id="alertList">No alerts yet.</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>AI EMERGENCY RADAR</p>
+    <p>Science Fair Project | Demo Mode</p>
+  </footer>
+
+  <script src="./script.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+ import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+  
+  const firebaseConfig = {
+    apiKey: "AIzaSyDAOcO7T0wsIysBAQtli_Zu08aNERp5Kt4",
+    authDomain: "ai-emergency-radar.firebaseapp.com",
+    databaseURL: "https://ai-emergency-radar-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "ai-emergency-radar",
+    storageBucket: "ai-emergency-radar.firebasestorage.app",
+    messagingSenderId: "15467079846",
+    appId: "1:15467079846:web:1c62620c4bc6cc71202c67"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const database = getDatabase(app);
+  window.firebaseAuth = auth;
+  window.firebaseDB = database;
+  window.fbRef = ref;
+  window.fbPush = push;
+  window.fbSet = set;
+  window.fbOnValue = onValue;
+  
+window.firebaseReady = signInAnonymously(auth)
+  .then(() => {
+    console.log("Firebase Authentication Connected");
+
+    document.getElementById("systemStatus").textContent =
+      "System: Firebase Connected";
+    window.dispatchEvent(new Event("firebase-ready"));
+    return true;
+  })
+  .catch(error => {
+    console.error("Firebase Auth Error:", error);
+
+    document.getElementById("systemStatus").textContent =
+      "System: Firebase Connection Failed";
+    window.dispatchEvent(new Event("firebase-ready"));
+    return false;
+  });
+</script>
+  
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .catch(error => console.error(error));
+      });
+    }
+  </script>
+  
+
   
   
 </body>
