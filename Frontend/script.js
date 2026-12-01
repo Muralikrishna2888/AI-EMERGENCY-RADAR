@@ -86,6 +86,7 @@ function saveAlert(message) {
   time: new Date().toLocaleString(),
   timestamp: Date.now(),
   status: message,
+  location: latestGPSLocation,
   senderId: radarClientId
 };
 
