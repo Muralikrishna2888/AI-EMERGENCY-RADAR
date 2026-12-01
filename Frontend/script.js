@@ -572,7 +572,7 @@ glassBuffer = null;
 // =================================
 // GPS LOCATION MODULE
 // =================================
-
+let latestGPSLocation = null;
 const getLocationBtn = $("getLocationBtn");
 const locationStatus = $("locationStatus");
 const locationDetails = $("locationDetails");
@@ -593,6 +593,11 @@ getLocationBtn.addEventListener("click", () => {
 
       const latitude = position.coords.latitude;
       const longitude = position.coords.longitude;
+      latestGPSLocation = {
+      latitude: latitude,
+      longitude: longitude,
+      timestamp: Date.now()
+    };
 
       locationStatus.textContent =
         "Location: Successfully Detected";
