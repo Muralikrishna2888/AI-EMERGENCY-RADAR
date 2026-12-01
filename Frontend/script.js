@@ -147,10 +147,29 @@ function showAlerts() {
     const item = document.createElement("p");
 
     item.textContent =
-      "TEST SOS | " +
-      alert.time +
-      " | " +
-      alert.status;
+  "TEST SOS | " +
+  alert.time +
+  " | " +
+  alert.status;
+
+if (alert.location) {
+  const mapLink = document.createElement("a");
+
+  mapLink.textContent = "VIEW SOS LOCATION";
+
+  mapLink.href =
+    "https://www.google.com/maps?q=" +
+    alert.location.latitude +
+    "," +
+    alert.location.longitude;
+
+  mapLink.target = "_blank";
+  mapLink.rel = "noopener noreferrer";
+  mapLink.style.display = "block";
+  mapLink.style.marginTop = "8px";
+
+  item.appendChild(mapLink);
+}
 
     item.style.padding = "12px";
     item.style.marginBottom = "10px";
