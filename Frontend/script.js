@@ -229,7 +229,7 @@ function startCountdown() {
 
       const saved = saveAlert(
         navigator.onLine
-          ? "Automatic demo alert - Cloud not connected"
+          ? "Automatic demo alert - Sent to Firebase"
           : "Automatic demo alert - Saved offline, not sent"
       );
 
