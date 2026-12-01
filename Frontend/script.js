@@ -570,6 +570,60 @@ glassBuffer = null;
 });
 
 // =================================
+// GPS LOCATION MODULE
+// =================================
+
+const getLocationBtn = $("getLocationBtn");
+const locationStatus = $("locationStatus");
+const locationDetails = $("locationDetails");
+
+getLocationBtn.addEventListener("click", () => {
+
+  if (!navigator.geolocation) {
+    locationStatus.textContent =
+      "Location: Not Supported";
+    return;
+  }
+
+  locationStatus.textContent =
+    "Location: Requesting Permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+
+      locationStatus.textContent =
+        "Location: Successfully Detected";
+
+      locationDetails.textContent =
+        "Latitude: " + latitude +
+        " | Longitude: " + longitude;
+
+    },
+
+    (error) => {
+
+      locationStatus.textContent =
+        "Location: Failed";
+
+      locationDetails.textContent =
+        error.message;
+
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 10000,
+      maximumAge: 0
+    }
+
+  );
+
+});
+
+// =================================
 // INITIALIZE
 // =================================
 
