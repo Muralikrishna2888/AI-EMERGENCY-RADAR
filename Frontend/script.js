@@ -397,6 +397,63 @@ if (!SpeechRecognition) {
 
 }
 
+let sirenAudioContext = null;
+let sirenOscillator = null;
+
+const enableAudioBtn = $("enableAudioBtn");
+const stopAlarmBtn = $("stopAlarmBtn");
+const receiverBanner = $("receiverBanner");
+
+enableAudioBtn.addEventListener("click", () => {
+  try {
+    sirenAudioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    if (sirenAudioContext.state === "suspended") {
+      sirenAudioContext.resume();
+    }
+
+    enableAudioBtn.textContent = "SIREN AUDIO ENABLED";
+    receiverBanner.textContent = "Siren audio is ready.";
+
+  } catch (error) {
+    receiverBanner.textContent = "Audio is not supported.";
+    console.error("Audio error:", error);
+  }
+});
+
+function startSiren() {
+  if (!sirenAudioContext || sirenOscillator) return;
+
+  sirenOscillator = sirenAudioContext.createOscillator();
+  const gain = sirenAudioContext.createGain();
+
+  sirenOscillator.type = "sine";
+  sirenOscillator.frequency.value = 850;
+  gain.gain.value = 0.08;
+
+  sirenOscillator.connect(gain);
+  gain.connect(sirenAudioContext.destination);
+
+  sirenOscillator.start();
+
+  stopAlarmBtn.style.display = "block";
+}
+
+function stopSiren() {
+  if (sirenOscillator) {
+    sirenOscillator.stop();
+    sirenOscillator.disconnect();
+    sirenOscillator = null;
+  }
+
+  stopAlarmBtn.style.display = "none";
+  receiverBanner.textContent = "Alert acknowledged.";
+}
+
+stopAlarmBtn.addEventListener("click", stopSiren);
+
 // =================================
 // INITIALIZE
 // =================================
