@@ -508,14 +508,29 @@ window.fbOnValue(
       if (newAlerts.length > 0) {
         const banner = document.getElementById("receiverBanner");
 
-        if (banner) {
-          banner.textContent = "NEW SOS ALERT RECEIVED!";
-        }
-        const isMyAlert = newAlerts.some(
+       const receivedAlerts = newAlerts.filter(
+  ([id, alertData]) =>
+    alertData.senderId !== radarClientId
+);
+
+const sentAlerts = newAlerts.filter(
   ([id, alertData]) =>
     alertData.senderId === radarClientId
 );
-        startSiren();
+
+if (sentAlerts.length > 0 && receivedAlerts.length === 0) {
+  if (banner) {
+    banner.textContent = "SOS SENT SUCCESSFULLY!";
+  }
+}
+
+if (receivedAlerts.length > 0) {
+  if (banner) {
+    banner.textContent = "NEW SOS ALERT RECEIVED!";
+  }
+
+  startSiren();
+}
         
         console.log("NEW LIVE SOS ALERT:", newAlerts);
       }
