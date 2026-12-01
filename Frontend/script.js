@@ -85,20 +85,23 @@ function saveAlert(message) {
   alerts.unshift(alertData);
   alerts = alerts.slice(0, 10);
 
-  if (navigator.onLine && window.firebaseDB && window.fbRef && window.fbPush) {
-    try {
-      const alertsRef = window.fbRef(window.firebaseDB, "demoAlerts");
-      window.fbPush(alertsRef, alertData)
-        .then(() => {
-          systemStatus.textContent = "System: Demo SOS synced to Firebase";
-        })
-        .catch((err) => {
-          console.error("Firebase write error:", err);
-          systemStatus.textContent = "System: Firebase sync failed";
-        });
-    } catch (err) {
-      console.error("Firebase error:", err);
-    }
+ if (navigator.onLine && window.firebaseReady) {
+    window.firebaseReady.then((isConnected) => {
+      if (!isConnected || !window.firebaseDB || !window.fbRef || !window.fbPush) return;
+      try {
+        const alertsRef = window.fbRef(window.firebaseDB, "demoAlerts");
+        window.fbPush(alertsRef, alertData)
+          .then(() => {
+            systemStatus.textContent = "System: Demo SOS synced to Firebase";
+          })
+          .catch((err) => {
+            console.error("Firebase write error:", err);
+            systemStatus.textContent = "System: Firebase sync failed";
+          });
+      } catch (err) {
+        console.error("Firebase error:", err);
+      }
+    });
   }
 
   try {
