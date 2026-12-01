@@ -130,6 +130,7 @@ window.firebaseReady = signInAnonymously(auth)
 
     document.getElementById("systemStatus").textContent =
       "System: Firebase Connected";
+    window.dispatchEvent(new Event("firebase-ready"));
     return true;
   })
   .catch(error => {
@@ -137,6 +138,7 @@ window.firebaseReady = signInAnonymously(auth)
 
     document.getElementById("systemStatus").textContent =
       "System: Firebase Connection Failed";
+    window.dispatchEvent(new Event("firebase-ready"));
     return false;
   });
 </script>
