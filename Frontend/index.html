@@ -124,18 +124,20 @@
   window.fbSet = set;
   window.fbOnValue = onValue;
   
-signInAnonymously(auth)
+window.firebaseReady = signInAnonymously(auth)
   .then(() => {
     console.log("Firebase Authentication Connected");
 
     document.getElementById("systemStatus").textContent =
       "System: Firebase Connected";
+    return true;
   })
   .catch(error => {
     console.error("Firebase Auth Error:", error);
 
     document.getElementById("systemStatus").textContent =
       "System: Firebase Connection Failed";
+    return false;
   });
 </script>
   
