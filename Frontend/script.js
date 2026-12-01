@@ -385,4 +385,4 @@ if (!SpeechRecognition) {
 updateConnection();
 showAlerts();
 
-systemStatus.textContent = "System: Ready";
+systemStatus.textContent = "Connecting to Firebase...";
