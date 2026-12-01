@@ -102,8 +102,8 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
   import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-  import { getDatabase } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
-
+ import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+  
   const firebaseConfig = {
     apiKey: "AIzaSyDAOcO7T0wsIysBAQtli_Zu08aNERp5Kt4",
     authDomain: "ai-emergency-radar.firebaseapp.com",
@@ -117,8 +117,12 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const database = getDatabase(app);
-window.firebaseAuth = auth;
+  window.firebaseAuth = auth;
   window.firebaseDB = database;
+  window.fbRef = ref;
+  window.fbPush = push;
+  window.fbSet = set;
+  window.fbOnValue = onValue;
   
 signInAnonymously(auth)
   .then(() => {
