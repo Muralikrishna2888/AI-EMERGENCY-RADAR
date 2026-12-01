@@ -158,13 +158,13 @@ sosButton.addEventListener("click", () => {
 
   const saved = saveAlert(
     navigator.onLine
-      ? "Manual test - Cloud not connected"
+      ? "Manual test - Sent to Firebase"
       : "Manual test - Saved offline, not sent"
   );
 
   alert(
     saved
-      ? "TEST SOS created and saved locally."
+      ? "TEST SOS created."
       : "Could not save test alert."
   );
 
