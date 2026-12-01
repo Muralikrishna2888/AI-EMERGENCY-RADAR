@@ -461,6 +461,69 @@ function stopSiren() {
 
 stopAlarmBtn.addEventListener("click", stopSiren);
 
+ // =================================
+ // GLASS BREAK SOUND DETECTION
+ // DEMO AUDIO CAPTURE
+ // =================================
+
+let glassAudioStream = null;
+let glassAudioContext = null;
+let glassAnalyser = null;
+
+const startGlassDetection = $("startGlassDetection");
+const stopGlassDetection = $("stopGlassDetection");
+const glassStatus = $("glassStatus");
+const glassMessage = $("glassMessage");
+
+startGlassDetection.addEventListener("click", async () => {
+  try {
+    glassMessage.textContent = "Requesting microphone permission...";
+
+    glassAudioStream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+
+    glassAudioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    const source = glassAudioContext.createMediaStreamSource(
+      glassAudioStream
+    );
+
+    glassAnalyser = glassAudioContext.createAnalyser();
+    glassAnalyser.fftSize = 2048;
+
+    source.connect(glassAnalyser);
+
+    glassStatus.textContent = "Sound Detection: ACTIVE";
+    glassMessage.textContent =
+      "Microphone is listening for demo sound analysis.";
+
+  } catch (error) {
+    glassStatus.textContent = "Sound Detection: OFF";
+    glassMessage.textContent =
+      "Microphone error: " + error.message;
+  }
+});
+
+stopGlassDetection.addEventListener("click", () => {
+  if (glassAudioStream) {
+    glassAudioStream.getTracks().forEach(track => track.stop());
+    glassAudioStream = null;
+  }
+
+  if (glassAudioContext) {
+    glassAudioContext.close();
+    glassAudioContext = null;
+  }
+
+  glassAnalyser = null;
+
+  glassStatus.textContent = "Sound Detection: OFF";
+  glassMessage.textContent = "Sound detection stopped.";
+});
+
 // =================================
 // INITIALIZE
 // =================================
