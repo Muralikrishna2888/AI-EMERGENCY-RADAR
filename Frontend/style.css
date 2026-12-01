@@ -339,3 +339,101 @@ footer {
   background: rgba(8, 18, 34, 0.7);
   margin-top: 50px;
 }
+/* =====================================
+   ADVANCED BUTTONS
+===================================== */
+
+button {
+  min-height: 48px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  letter-spacing: 0.4px;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+#sosButton,
+#simulateEmergency {
+  background: linear-gradient(110deg, #c91436, #ff3158);
+  box-shadow: 0 5px 22px rgba(255, 35, 75, 0.18);
+}
+
+#startDetection,
+#startVoice {
+  background: linear-gradient(110deg, #087d68, #00b98b);
+}
+
+#cancelAlert,
+#stopVoice,
+#stopGlassDetection {
+  background: linear-gradient(110deg, #293b55, #405675);
+}
+
+/* NEW FEATURE BUTTONS */
+
+#getLocationBtn {
+  background: linear-gradient(110deg, #087cff, #00c6ff);
+}
+
+/* STATUS INDICATORS */
+
+#internetStatus,
+#systemStatus,
+#detectionStatus,
+#voiceStatus,
+#locationStatus,
+#glassStatus,
+#bluetoothStatus {
+  padding: 13px 15px;
+  margin-top: 12px;
+  border: 1px solid rgba(0, 195, 255, 0.13);
+  border-radius: 10px;
+  background: rgba(3, 12, 25, 0.75);
+  overflow-wrap: anywhere;
+}
+
+/* ALERT LIST */
+
+#alertList {
+  border: 1px solid rgba(255, 65, 100, 0.2);
+  border-radius: 13px;
+  line-height: 1.8;
+}
+
+#alertList a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 7px 12px;
+  border: 1px solid rgba(0, 200, 255, 0.3);
+  border-radius: 8px;
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  border-radius: 9px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 19px;
+    border-radius: 14px;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+
+  button {
+    min-height: 46px;
+  }
+}
