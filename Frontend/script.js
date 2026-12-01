@@ -504,7 +504,9 @@ window.fbOnValue(
         if (banner) {
           banner.textContent = "NEW SOS ALERT RECEIVED!";
         }
-
+        
+        startSiren();
+        
         console.log("NEW LIVE SOS ALERT:", newAlerts);
       }
     }
