@@ -415,6 +415,12 @@ window.addEventListener("load", () => {
 
 let previousAlertIds = new Set();
 
+
+const liveRef = window.fbRef(window.firebaseDB, "demoAlerts");
+
+let previousAlertIds = new Set();
+let initialSnapshotReceived = false;
+
 window.fbOnValue(
   liveRef,
   (snapshot) => {
@@ -422,15 +428,48 @@ window.fbOnValue(
 
     if (!data) {
       alerts = [];
+      previousAlertIds.clear();
       showAlerts();
+      initialSnapshotReceived = true;
       return;
     }
 
     const entries = Object.entries(data);
 
-    const newAlerts = entries.filter(
-      ([id]) => !previousAlertIds.has(id)
+    if (initialSnapshotReceived) {
+      const newAlerts = entries.filter(
+        ([id]) => !previousAlertIds.has(id)
+      );
+
+      if (newAlerts.length > 0) {
+        const banner = document.getElementById("receiverBanner");
+
+        if (banner) {
+          banner.textContent = "NEW SOS ALERT RECEIVED!";
+        }
+
+        console.log("NEW LIVE SOS ALERT:", newAlerts);
+      }
+    }
+
+    previousAlertIds = new Set(
+      entries.map(([id]) => id)
     );
+
+    alerts = entries
+      .map(([id, alertData]) => alertData)
+      .reverse()
+      .slice(0, 10);
+
+    showAlerts();
+    initialSnapshotReceived = true;
+  },
+  (error) => {
+    console.error("Firebase read error:", error);
+    systemStatus.textContent = "System: Receiver Error";
+  }
+);
+
 
     newAlerts.forEach(([id, alertData]) => {
       if (previousAlertIds.size > 0) {
