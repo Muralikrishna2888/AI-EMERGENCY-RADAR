@@ -117,7 +117,8 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const database = getDatabase(app);
-
+window.firebaseAuth = auth;
+  window.firebaseDB = database;
   
 signInAnonymously(auth)
   .then(() => {
