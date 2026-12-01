@@ -187,3 +187,64 @@ footer {
     font-size: 14px;
   }
 }
+/* =================================
+   NEW FEATURES - PROFESSIONAL UI
+================================= */
+
+#offlineSOS,
+#offlineSOS + section,
+.panel:has(#getLocationBtn),
+.panel:has(#startGlassDetection) {
+  background: linear-gradient(145deg, #101b30, #080f1d);
+  border: 1px solid rgba(0, 195, 255, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 0 18px rgba(0, 160, 255, 0.08);
+}
+
+#getLocationBtn,
+#startGlassDetection,
+#stopGlassDetection {
+  background: linear-gradient(90deg, #087cff, #00c6ff);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px 3px;
+  transition: 0.2s;
+}
+
+#getLocationBtn:hover,
+#startGlassDetection:hover,
+#stopGlassDetection:hover {
+  box-shadow: 0 0 15px rgba(0, 195, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+#locationStatus,
+#glassStatus {
+  color: #00e6a0;
+  font-weight: bold;
+}
+
+#locationDetails,
+#glassMessage {
+  color: #b9cce3;
+  overflow-wrap: anywhere;
+}
+
+#alertList a {
+  color: #00c6ff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+#alertList a:hover {
+  text-decoration: underline;
+}
+
+#bluetoothStatus,
+#bluetoothDevice {
+  color: #b9cce3;
+}
