@@ -534,7 +534,9 @@ startGlassDetection.addEventListener("click", async () => {
     glassStatus.textContent = "Sound Detection: ACTIVE";
     glassMessage.textContent =
       "Microphone is listening for demo sound analysis.";
-
+    
+monitorGlassSound();
+    
   } catch (error) {
     glassStatus.textContent = "Sound Detection: OFF";
     glassMessage.textContent =
@@ -543,6 +545,12 @@ startGlassDetection.addEventListener("click", async () => {
 });
 
 stopGlassDetection.addEventListener("click", () => {
+  if (glassCheckFrame) {
+  cancelAnimationFrame(glassCheckFrame);
+  glassCheckFrame = null;
+}
+
+glassBuffer = null;
   if (glassAudioStream) {
     glassAudioStream.getTracks().forEach(track => track.stop());
     glassAudioStream = null;
