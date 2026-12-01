@@ -82,12 +82,12 @@ window.addEventListener("offline", updateConnection);
 function saveAlert(message) {
 
   const alertData = {
-    type: "TEST_SOS_DEMO",
-    time: new Date().toLocaleString(),
-    timestamp: Date.now(),
-    status: message
-    senderId: radarClientId
-  };
+  type: "TEST_SOS_DEMO",
+  time: new Date().toLocaleString(),
+  timestamp: Date.now(),
+  status: message,
+  senderId: radarClientId
+};
 
   alerts.unshift(alertData);
   alerts = alerts.slice(0, 10);
@@ -469,119 +469,109 @@ updateConnection();
 showAlerts();
 
 systemStatus.textContent = "Connecting to Firebase...";
+
 window.addEventListener("load", () => {
   if (!window.firebaseReady) return;
 
   window.firebaseReady.then((isConnected) => {
-    if (!isConnected || !window.firebaseDB || !window.fbRef || !window.fbOnValue) return;
-
-   const liveRef = window.fbRef(window.firebaseDB, "demoAlerts");
-
-let previousAlertIds = new Set();
-
-
-const liveRef = window.fbRef(window.firebaseDB, "demoAlerts");
-
-let previousAlertIds = new Set();
-let initialSnapshotReceived = false;
-
-window.fbOnValue(
-  liveRef,
-  (snapshot) => {
-    const data = snapshot.val();
-
-    if (!data) {
-      alerts = [];
-      previousAlertIds.clear();
-      showAlerts();
-      initialSnapshotReceived = true;
+    if (
+      !isConnected ||
+      !window.firebaseDB ||
+      !window.fbRef ||
+      !window.fbOnValue
+    ) {
       return;
     }
 
-    const entries = Object.entries(data);
-
-    if (initialSnapshotReceived) {
-      const newAlerts = entries.filter(
-        ([id]) => !previousAlertIds.has(id)
-      );
-
-      if (newAlerts.length > 0) {
-        const banner = document.getElementById("receiverBanner");
-
-       const receivedAlerts = newAlerts.filter(
-  ([id, alertData]) =>
-    alertData.senderId !== radarClientId
-);
-
-const sentAlerts = newAlerts.filter(
-  ([id, alertData]) =>
-    alertData.senderId === radarClientId
-);
-
-if (sentAlerts.length > 0 && receivedAlerts.length === 0) {
-  if (banner) {
-    banner.textContent = "SOS SENT SUCCESSFULLY!";
-  }
-}
-
-if (receivedAlerts.length > 0) {
-  if (banner) {
-    banner.textContent = "NEW SOS ALERT RECEIVED!";
-  }
-
-  startSiren();
-}
-        
-        console.log("NEW LIVE SOS ALERT:", newAlerts);
-      }
-    }
-
-    previousAlertIds = new Set(
-      entries.map(([id]) => id)
+    const liveRef = window.fbRef(
+      window.firebaseDB,
+      "demoAlerts"
     );
 
-    alerts = entries
-      .map(([id, alertData]) => alertData)
-      .reverse()
-      .slice(0, 10);
+    let previousAlertIds = new Set();
+    let initialSnapshotReceived = false;
 
-    showAlerts();
-    initialSnapshotReceived = true;
-  },
-  (error) => {
-    console.error("Firebase read error:", error);
-    systemStatus.textContent = "System: Receiver Error";
-  }
-);
+    window.fbOnValue(
+      liveRef,
+      (snapshot) => {
+        const data = snapshot.val();
 
-
-    newAlerts.forEach(([id, alertData]) => {
-      if (previousAlertIds.size > 0) {
-        console.log("NEW LIVE SOS ALERT:", alertData);
-
-        const banner = document.getElementById("receiverBanner");
-
-        if (banner) {
-          banner.textContent =
-            "NEW SOS ALERT RECEIVED!";
+        if (!data) {
+          alerts = [];
+          previousAlertIds.clear();
+          showAlerts();
+          initialSnapshotReceived = true;
+          return;
         }
+
+        const entries = Object.entries(data);
+
+        if (initialSnapshotReceived) {
+          const newAlerts = entries.filter(
+            ([id]) => !previousAlertIds.has(id)
+          );
+
+          const receivedAlerts = newAlerts.filter(
+            ([id, alertData]) =>
+              alertData.senderId !== radarClientId
+          );
+
+          const sentAlerts = newAlerts.filter(
+            ([id, alertData]) =>
+              alertData.senderId === radarClientId
+          );
+
+          const banner = $("receiverBanner");
+
+          if (
+            sentAlerts.length > 0 &&
+            receivedAlerts.length === 0
+          ) {
+            if (banner) {
+              banner.textContent =
+                "SOS SENT SUCCESSFULLY!";
+            }
+          }
+
+          if (receivedAlerts.length > 0) {
+            if (banner) {
+              banner.textContent =
+                "NEW SOS ALERT RECEIVED!";
+            }
+
+            startSiren();
+          }
+
+          if (newAlerts.length > 0) {
+            console.log(
+              "NEW LIVE SOS ALERT:",
+              newAlerts
+            );
+          }
+        }
+
+        previousAlertIds = new Set(
+          entries.map(([id]) => id)
+        );
+
+        alerts = entries
+          .map(([id, alertData]) => alertData)
+          .reverse()
+          .slice(0, 10);
+
+        showAlerts();
+        initialSnapshotReceived = true;
+      },
+      (error) => {
+        console.error(
+          "Firebase read error:",
+          error
+        );
+
+        systemStatus.textContent =
+          "System: Receiver Error";
       }
-    });
-
-    previousAlertIds = new Set(
-      entries.map(([id]) => id)
     );
-
-    alerts = entries
-      .map(([id, alertData]) => alertData)
-      .reverse()
-      .slice(0, 10);
-
-    showAlerts();
-  },
-  (error) => {
-    console.error("Firebase read error:", error);
-  }
-);
   });
 });
+
