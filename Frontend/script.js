@@ -717,6 +717,7 @@ window.addEventListener("load", () => {
             if (banner) {
               banner.textContent =
                 "SOS SENT SUCCESSFULLY!";
+              banner.classList.remove("sos-active");
             }
           }
 
@@ -724,6 +725,7 @@ window.addEventListener("load", () => {
             if (banner) {
               banner.textContent =
                 "NEW SOS ALERT RECEIVED!";
+              banner.classList.add("sos-active");
             }
 
             startSiren();
