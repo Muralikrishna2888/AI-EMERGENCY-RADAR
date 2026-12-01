@@ -510,7 +510,10 @@ window.fbOnValue(
         if (banner) {
           banner.textContent = "NEW SOS ALERT RECEIVED!";
         }
-        
+        const isMyAlert = newAlerts.some(
+  ([id, alertData]) =>
+    alertData.senderId === radarClientId
+);
         startSiren();
         
         console.log("NEW LIVE SOS ALERT:", newAlerts);
