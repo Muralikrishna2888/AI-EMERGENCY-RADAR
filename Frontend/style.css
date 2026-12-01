@@ -482,3 +482,66 @@ body {
     transform: none;
   }
 }
+/* =====================================
+   AI RADAR VISUAL EFFECTS - STEP 2
+===================================== */
+
+button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 0 14px rgba(0, 217, 255, 0.25);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 2px solid #00d9ff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+
+  button:hover,
+  button:active {
+    transform: none;
+  }
+}
+/* =====================================
+   AI RADAR VISUAL EFFECTS - STEP 3
+===================================== */
+
+@keyframes sosPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 60, 60, 0.35);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 60, 60, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 60, 60, 0);
+  }
+}
+
+.sos-active {
+  animation: sosPulse 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sos-active {
+    animation: none;
+  }
+}
