@@ -438,3 +438,47 @@ textarea {
   }
 }
 
+/* =====================================
+   AI RADAR VISUAL EFFECTS - STEP 1
+===================================== */
+
+body {
+  background-image:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(0, 217, 255, 0.09),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(0, 120, 255, 0.08),
+      transparent 35%
+    );
+}
+
+.hero h1 {
+  text-shadow: 0 0 22px rgba(0, 217, 255, 0.22);
+}
+
+.panel {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.panel:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 217, 255, 0.4);
+  box-shadow: 0 8px 28px rgba(0, 217, 255, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+
+  .panel:hover {
+    transform: none;
+  }
+}
