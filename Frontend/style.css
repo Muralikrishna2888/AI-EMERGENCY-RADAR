@@ -552,3 +552,16 @@ button:focus-visible {
     animation: none;
   }
 }
+
+/* SOS SENT SUCCESS STYLE */
+
+.sos-sent {
+  display: block;
+  padding: 12px;
+  margin: 10px 0;
+  color: #00e6a0 !important;
+  background: rgba(0, 230, 160, 0.12);
+  border: 1px solid #00e6a0;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(0, 230, 160, 0.2);
+}
