@@ -118,9 +118,21 @@
   const auth = getAuth(app);
   const database = getDatabase(app);
 
-  signInAnonymously(auth)
-    .then(() => console.log("Firebase Authentication Connected"))
-    .catch(error => console.error("Firebase Auth Error:", error));
+  
+signInAnonymously(auth)
+  .then(() => {
+    console.log("Firebase Authentication Connected");
+
+    document.getElementById("systemStatus").textContent =
+      "System: Firebase Connected";
+  })
+  .catch(error => {
+    console.error("Firebase Auth Error:", error);
+
+    document.getElementById("systemStatus").textContent =
+      "System: Firebase Connection Failed";
+  });
+
 </script>
   
   <script>
