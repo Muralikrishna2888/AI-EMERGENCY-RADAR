@@ -469,6 +469,41 @@ stopAlarmBtn.addEventListener("click", stopSiren);
 let glassAudioStream = null;
 let glassAudioContext = null;
 let glassAnalyser = null;
+let glassCheckFrame = null;
+let glassLastEvent = 0;
+let glassBuffer = null;
+
+function monitorGlassSound() {
+  if (!glassAnalyser) return;
+
+  if (!glassBuffer) {
+    glassBuffer = new Uint8Array(glassAnalyser.fftSize);
+  }
+
+  glassAnalyser.getByteTimeDomainData(glassBuffer);
+
+  let sum = 0;
+
+  for (const value of glassBuffer) {
+    const normalized = (value - 128) / 128;
+    sum += normalized * normalized;
+  }
+
+  const rms = Math.sqrt(sum / glassBuffer.length);
+  const level = Math.min(100, Math.round(rms * 250));
+
+  glassMessage.textContent =
+    "Microphone active. Sound level: " + level + "%";
+
+  if (level > 35 && Date.now() - glassLastEvent > 5000) {
+    glassLastEvent = Date.now();
+
+    glassMessage.textContent =
+      "POSSIBLE LOUD SOUND DETECTED (DEMO ONLY).";
+  }
+
+  glassCheckFrame = requestAnimationFrame(monitorGlassSound);
+}
 
 const startGlassDetection = $("startGlassDetection");
 const stopGlassDetection = $("stopGlassDetection");
