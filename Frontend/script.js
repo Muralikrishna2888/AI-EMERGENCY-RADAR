@@ -402,3 +402,14 @@ updateConnection();
 showAlerts();
 
 systemStatus.textContent = "Connecting to Firebase...";
+setTimeout(() => {
+  if (window.firebaseDB && window.fbRef && window.fbOnValue) {
+    const liveRef = window.fbRef(window.firebaseDB, "demoAlerts");
+    window.fbOnValue(liveRef, (snapshot) => {
+      const data = snapshot.val();
+      if (!data) return;
+      alerts = Object.values(data).reverse().slice(0, 10);
+      showAlerts();
+    });
+  }
+}, 2000);
