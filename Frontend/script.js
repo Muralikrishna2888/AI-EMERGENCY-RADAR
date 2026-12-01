@@ -145,9 +145,14 @@ function showAlerts() {
   alerts.forEach(alert => {
 
     const item = document.createElement("p");
+    const alertDirection =
+  alert.senderId === radarClientId
+    ? "SOS SENT"
+    : "SOS RECEIVED";
 
     item.textContent =
-  "TEST SOS | " +
+  alertDirection +
+  " | " +
   alert.time +
   " | " +
   alert.status;
