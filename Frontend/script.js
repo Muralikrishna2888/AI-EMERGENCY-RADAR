@@ -411,19 +411,52 @@ window.addEventListener("load", () => {
   window.firebaseReady.then((isConnected) => {
     if (!isConnected || !window.firebaseDB || !window.fbRef || !window.fbOnValue) return;
 
-    const liveRef = window.fbRef(window.firebaseDB, "demoAlerts");
-    window.fbOnValue(
-      liveRef,
-      (snapshot) => {
-        const data = snapshot.val();
-        if (!data) return;
+   const liveRef = window.fbRef(window.firebaseDB, "demoAlerts");
 
-        alerts = Object.values(data).reverse().slice(0, 10);
-        showAlerts();
-      },
-      (error) => {
-        console.error("Firebase read error:", error);
-      }
+let previousAlertIds = new Set();
+
+window.fbOnValue(
+  liveRef,
+  (snapshot) => {
+    const data = snapshot.val();
+
+    if (!data) {
+      alerts = [];
+      showAlerts();
+      return;
+    }
+
+    const entries = Object.entries(data);
+
+    const newAlerts = entries.filter(
+      ([id]) => !previousAlertIds.has(id)
     );
-  });
-});
+
+    newAlerts.forEach(([id, alertData]) => {
+      if (previousAlertIds.size > 0) {
+        console.log("NEW LIVE SOS ALERT:", alertData);
+
+        const banner = document.getElementById("receiverBanner");
+
+        if (banner) {
+          banner.textContent =
+            "NEW SOS ALERT RECEIVED!";
+        }
+      }
+    });
+
+    previousAlertIds = new Set(
+      entries.map(([id]) => id)
+    );
+
+    alerts = entries
+      .map(([id, alertData]) => alertData)
+      .reverse()
+      .slice(0, 10);
+
+    showAlerts();
+  },
+  (error) => {
+    console.error("Firebase read error:", error);
+  }
+);
