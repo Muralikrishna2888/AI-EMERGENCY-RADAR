@@ -565,3 +565,24 @@ button:focus-visible {
   border-radius: 8px;
   box-shadow: 0 0 12px rgba(0, 230, 160, 0.2);
 }
+/* SOS ALERT HISTORY CARDS */
+
+#alertList p {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 217, 255, 0.25);
+  border-left: 4px solid #ff4d6d;
+  border-radius: 10px;
+  padding: 14px !important;
+  transition: 0.25s ease;
+}
+
+#alertList p:hover {
+  background: rgba(0, 217, 255, 0.08);
+  transform: translateX(3px);
+}
+
+#alertList a {
+  color: #00d9ff;
+  text-decoration: none;
+  font-weight: bold;
+}
