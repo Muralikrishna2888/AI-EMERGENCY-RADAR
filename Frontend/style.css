@@ -248,3 +248,94 @@ footer {
 #bluetoothDevice {
   color: #b9cce3;
 }
+
+/* =====================================
+   AI EMERGENCY RADAR - ADVANCED DESIGN
+===================================== */
+
+:root {
+  --bg-main: #050b16;
+  --bg-card: #101c30;
+  --border-color: rgba(0, 195, 255, 0.22);
+  --primary: #00c8ff;
+  --success: #00e6a0;
+  --text-main: #edf6ff;
+  --text-muted: #9aabc4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, #102544 0%, transparent 55%),
+    var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(15px);
+  background: rgba(8, 18, 34, 0.92);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* MAIN WIDTH */
+
+main {
+  max-width: 1100px;
+  padding: 30px 24px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 65px 12px;
+}
+
+.hero h1 {
+  background: linear-gradient(90deg, #ffffff, #00c8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ALL PANELS */
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(18, 35, 59, 0.96),
+    rgba(8, 17, 32, 0.98)
+  );
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 27px;
+  margin: 25px 0;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.panel:hover {
+  border-color: rgba(0, 200, 255, 0.55);
+  box-shadow: 0 12px 38px rgba(0, 160, 255, 0.09);
+}
+
+.panel h2 {
+  letter-spacing: 0.5px;
+}
+
+/* FOOTER */
+
+footer {
+  background: rgba(8, 18, 34, 0.7);
+  margin-top: 50px;
+}
