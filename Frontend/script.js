@@ -460,3 +460,5 @@ window.fbOnValue(
     console.error("Firebase read error:", error);
   }
 );
+  });
+});
