@@ -897,11 +897,10 @@ function monitorGlassSound() {
 
   const now = Date.now();
 
-  if (
-    rms > 0.20 &&
-    highFrequencyEnergy > 1500 &&
-    now - glassLastEvent > 5000
-  ) {
+if (
+  rms > 0.20 &&
+  now - glassLastEvent > 5000
+) {
     glassLastEvent = now;
 
     glassMessage.textContent =
