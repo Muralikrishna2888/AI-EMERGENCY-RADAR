@@ -448,8 +448,6 @@ startDetection.addEventListener("click", () => {
 
 function startCountdown(source = "manual") {
 
-function startCountdown(source = "manual") {
-
   if (!monitoringActive && source !== "sound") {
     detectionMessage.textContent = "Start monitoring first.";
     return;
