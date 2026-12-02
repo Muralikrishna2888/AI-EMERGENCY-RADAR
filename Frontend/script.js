@@ -222,9 +222,10 @@ function showAlerts() {
             window.alert("Sender GPS location is not available yet.");
           }
 
-        } catch (error) {
-          console.error("Map error:", error);
-          window.alert("Could not open sender location.");
+       
+         } catch (error) {
+        console.error("Map error:", error);
+        window.alert("ERROR: " + error.message);
         }
       });
 
