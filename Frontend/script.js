@@ -444,13 +444,11 @@ startDetection.addEventListener("click", () => {
 // EMERGENCY COUNTDOWN
 // =================================
 
-function startCountdown() {
+function startCountdown(source = "manual") {
 
-  if (!monitoringActive) {
-
+  if (!monitoringActive && source !== "sound") {
     detectionMessage.textContent =
       "Start monitoring first.";
-
     return;
   }
 
@@ -786,10 +784,9 @@ function stopSiren() {
 
 stopAlarmBtn.addEventListener("click", stopSiren);
 
- // =================================
- // GLASS BREAK SOUND DETECTION
- // DEMO AUDIO CAPTURE
- // =================================
+// =================================
+// EMERGENCY SOUND DETECTION
+// =================================
 
 let glassAudioStream = null;
 let glassAudioContext = null;
@@ -797,28 +794,56 @@ let glassAnalyser = null;
 let glassCheckFrame = null;
 let glassLastEvent = 0;
 let glassBuffer = null;
+let glassFrequencyBuffer = null;
 
 function monitorGlassSound() {
-  if (!glassAnalyser) return;
+  if (!glassAnalyser || !glassAudioContext) return;
 
   if (!glassBuffer) {
     glassBuffer = new Uint8Array(glassAnalyser.fftSize);
+    glassFrequencyBuffer = new Uint8Array(
+      glassAnalyser.frequencyBinCount
+    );
   }
 
   glassAnalyser.getByteTimeDomainData(glassBuffer);
+  glassAnalyser.getByteFrequencyData(glassFrequencyBuffer);
 
   let sum = 0;
 
   for (const value of glassBuffer) {
-    const normalized = (value - 128) / 128;
-    sum += normalized * normalized;
+    const sample = (value - 128) / 128;
+    sum += sample * sample;
   }
 
   const rms = Math.sqrt(sum / glassBuffer.length);
   const level = Math.min(100, Math.round(rms * 250));
 
-glassMessage.textContent =
-  "Microphone active. Sound level: " + level + "%";
+  let highFrequencyEnergy = 0;
+
+  for (let i = 1; i < glassFrequencyBuffer.length; i++) {
+    if (i > glassFrequencyBuffer.length * 0.35) {
+      highFrequencyEnergy += glassFrequencyBuffer[i];
+    }
+  }
+
+  glassMessage.textContent =
+    "Sound monitoring active: " + level + "%";
+
+  const now = Date.now();
+
+  if (
+    rms > 0.20 &&
+    highFrequencyEnergy > 1500 &&
+    now - glassLastEvent > 5000
+  ) {
+    glassLastEvent = now;
+
+    glassMessage.textContent =
+      "POSSIBLE EMERGENCY SOUND DETECTED!";
+
+    startCountdown("sound");
+  }
 
   glassCheckFrame = requestAnimationFrame(monitorGlassSound);
 }
@@ -840,6 +865,8 @@ startGlassDetection.addEventListener("click", async () => {
       window.AudioContext || window.webkitAudioContext
     )();
 
+    await glassAudioContext.resume();
+
     const source = glassAudioContext.createMediaStreamSource(
       glassAudioStream
     );
@@ -849,26 +876,28 @@ startGlassDetection.addEventListener("click", async () => {
 
     source.connect(glassAnalyser);
 
-    glassStatus.textContent = "Sound Detection: ACTIVE";
+    glassLastEvent = 0;
+    glassBuffer = null;
+    glassFrequencyBuffer = null;
+
+    glassStatus.textContent = "Emergency Sound Detection: ACTIVE";
     glassMessage.textContent =
-      "Microphone is listening for demo sound analysis.";
-    
-monitorGlassSound();
-    
+      "Listening for possible emergency sounds.";
+
+    monitorGlassSound();
+
   } catch (error) {
     glassStatus.textContent = "Sound Detection: OFF";
-    glassMessage.textContent =
-      "Microphone error: " + error.message;
+    glassMessage.textContent = "Microphone error: " + error.message;
   }
 });
 
 stopGlassDetection.addEventListener("click", () => {
   if (glassCheckFrame) {
-  cancelAnimationFrame(glassCheckFrame);
-  glassCheckFrame = null;
-}
+    cancelAnimationFrame(glassCheckFrame);
+    glassCheckFrame = null;
+  }
 
-glassBuffer = null;
   if (glassAudioStream) {
     glassAudioStream.getTracks().forEach(track => track.stop());
     glassAudioStream = null;
@@ -880,6 +909,8 @@ glassBuffer = null;
   }
 
   glassAnalyser = null;
+  glassBuffer = null;
+  glassFrequencyBuffer = null;
 
   glassStatus.textContent = "Sound Detection: OFF";
   glassMessage.textContent = "Sound detection stopped.";
