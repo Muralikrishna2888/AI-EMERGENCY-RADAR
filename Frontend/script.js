@@ -1,4 +1,4 @@
-// ==========// AI EMERGENCY RADAR // Main JavaScript// =========
+// ==========// AI EMERGENCY RADAR // Main JavaScript// ==========
 
 const $ = (id) => document.getElementById(id);
 const radarClientId =
