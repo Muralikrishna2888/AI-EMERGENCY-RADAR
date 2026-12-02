@@ -405,21 +405,53 @@ item.style.padding = "12px";
 // MANUAL TEST SOS
 // =================================
 
+
 sosButton.addEventListener("click", () => {
 
-  const saved = saveAlert(
-    navigator.onLine
-      ? "Manual test - Sent to Firebase"
-      : "Manual test - Saved offline, not sent"
-  );
+  if (!navigator.geolocation) {
+    alert("GPS is not supported on this device.");
+    return;
+  }
 
-  alert(
-    saved
-      ? "TEST SOS created."
-      : "Could not save test alert."
+  locationStatus.textContent = "Location: Requesting GPS...";
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+
+      latestGPSLocation = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        accuracy: position.coords.accuracy,
+        timestamp: Date.now()
+      };
+
+      const saved = saveAlert(
+        navigator.onLine
+          ? "Manual test - Sent to Firebase"
+          : "Manual test - Saved offline, not sent"
+      );
+
+      alert(
+        saved
+          ? "TEST SOS created with GPS location."
+          : "Could not save test alert."
+      );
+    },
+
+    (error) => {
+      locationStatus.textContent = "Location: Failed";
+      alert("GPS location unavailable. Test SOS not created.");
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
   );
 
 });
+
 
 // =================================
 // START MONITORING
