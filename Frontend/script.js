@@ -218,6 +218,51 @@ if (alertDirection === "SOS RECEIVED") {
   });
 
   item.appendChild(mapLink);
+ 
+  const locationInfo = document.createElement("small");
+
+  locationInfo.textContent = "Location: Waiting for sender...";
+  locationInfo.style.display = "block";
+  locationInfo.style.marginTop = "6px";
+  locationInfo.style.color = "#ffffff";
+
+  item.appendChild(locationInfo);
+
+  if (window.firebaseReady) {
+    window.firebaseReady.then((isConnected) => {
+      if (!isConnected || !window.fbOnValue) return;
+
+      const liveRef = window.fbRef(
+        window.firebaseDB,
+        "liveLocations/" + alert.senderId
+      );
+
+      const unsubscribe = window.fbOnValue(
+        liveRef,
+        (snapshot) => {
+          const location = snapshot.val();
+
+          if (
+            location &&
+            location.latitude != null &&
+            location.longitude != null
+          ) {
+            locationInfo.textContent =
+              "LIVE: " +
+              Number(location.latitude).toFixed(6) +
+              ", " +
+              Number(location.longitude).toFixed(6);
+          } else {
+            locationInfo.textContent =
+              "Location: Waiting for GPS...";
+          }
+        }
+      );
+
+      liveLocationUnsubscribers.push(unsubscribe);
+    });
+  }
+  
 }
 
     item.style.padding = "12px";
