@@ -225,6 +225,7 @@ trackerItem.appendChild(mapContainer);
 
 let liveMap = null;
 let liveMarker = null;
+    let accuracyCircle = null;
 let markerAnimationFrame = null;
 
     
@@ -305,6 +306,12 @@ const accuracy = Number(location.accuracy || 0);
                 attribution: "&copy; OpenStreetMap"
               }
             ).addTo(liveMap);
+            accuracyCircle = L.circle([lat, lng], {
+  radius: accuracy,
+  color: "#00d9ff",
+  fillColor: "#00d9ff",
+  fillOpacity: 0.15
+}).addTo(liveMap);
 
             liveMarker = L.marker([lat, lng])
               .addTo(liveMap);
@@ -343,6 +350,10 @@ const accuracy = Number(location.accuracy || 0);
       (endPosition.lng - startPosition.lng) * smoothProgress;
 
     liveMarker.setLatLng([currentLat, currentLng]);
+    if (accuracyCircle) {
+  accuracyCircle.setLatLng([currentLat, currentLng]);
+  accuracyCircle.setRadius(accuracy);
+    }
 
     if (progress < 1) {
       markerAnimationFrame =
