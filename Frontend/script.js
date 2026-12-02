@@ -104,14 +104,16 @@ function saveAlert(message) {
       try {
         const alertsRef = window.fbRef(window.firebaseDB, "demoAlerts");
         window.fbPush(alertsRef, alertData)
-          .then((newAlertRef) => {
-  lastSentAlertKey = newAlertRef.key;
-           systemStatus.textContent =
-  "System: Firebase SOS synced - END SOS READY";
-          .catch((err) => {
-            console.error("Firebase write error:", err);
-            systemStatus.textContent = "System: Firebase sync failed";
-          });
+  .then((newAlertRef) => {
+    lastSentAlertKey = newAlertRef.key;
+
+    systemStatus.textContent =
+      "System: Firebase SOS synced - END SOS READY";
+  })
+  .catch((err) => {
+    console.error("Firebase write error:", err);
+    systemStatus.textContent = "System: Firebase sync failed";
+  });
       } catch (err) {
         console.error("Firebase error:", err);
       }
