@@ -236,24 +236,26 @@ if (liveList) {
       locationInfo.style.marginTop = "8px";
 
       
+
 mapLink.addEventListener("click", (event) => {
   event.preventDefault();
 
   if (liveTab) {
     liveTab.hidden = false;
+    liveTab.style.display = "block";
+
+    setTimeout(() => {
+      liveTab.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      if (liveMap) {
+        liveMap.invalidateSize();
+        liveMap.panTo(liveMarker.getLatLng());
+      }
+    }, 300);
   }
-
-  trackerItem.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
-  setTimeout(() => {
-    if (liveMap) {
-      liveMap.invalidateSize();
-      liveMap.panTo(liveMarker.getLatLng());
-    }
-  }, 500);
 });
 
       item.appendChild(mapLink);
