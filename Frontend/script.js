@@ -1258,12 +1258,9 @@ window.addEventListener("load", () => {
 
 if (
   activeLiveLocationAlert &&
-  (
-    activeLiveLocationAlert.firebaseKey ===
-      latestCancellation.referenceKey ||
-    activeLiveLocationAlert.senderId ===
-      latestCancellation.senderId
-  )
+  activeLiveLocationAlert.firebaseKey ===
+    latestCancellation.referenceKey
+)
 ) {
     activeLiveLocationAlert = null;
     stopSiren();
