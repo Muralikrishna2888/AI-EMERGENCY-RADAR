@@ -299,6 +299,8 @@ if (liveList) {
               } else {
                 locationInfo.textContent =
                   "Location: Waiting for sender GPS...";
+                trackerLocation.textContent =
+                "Waiting for sender GPS...";
               }
             }
           );
