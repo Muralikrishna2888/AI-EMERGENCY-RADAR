@@ -457,7 +457,8 @@ function startCountdown(source = "manual") {
   if (countdownTimer !== null) return;
 
   countdown = 10;
-
+startLiveLocationTracking();
+  
   detectionMessage.textContent =
   source === "sound"
     ? "POSSIBLE EMERGENCY SOUND! SOS in 10 seconds."
