@@ -586,3 +586,338 @@ button:focus-visible {
   text-decoration: none;
   font-weight: bold;
 }
+
+/* =====================================
+   AI EMERGENCY RADAR - PREMIUM UI
+===================================== */
+
+:root {
+  --bg: #050914;
+  --card: #101b2d;
+  --card2: #14243a;
+  --blue: #20c8ff;
+  --cyan: #00e5ff;
+  --red: #ff3155;
+  --green: #00dfa0;
+  --text: #f2f7ff;
+  --muted: #9aacc5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%, #123052 0%, transparent 48%),
+    linear-gradient(160deg, #050914, #091426 55%, #050914);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 6%;
+  background: rgba(5, 12, 25, 0.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(32, 200, 255, 0.25);
+  box-shadow: 0 5px 25px #0006;
+}
+
+header h2 {
+  color: var(--cyan);
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #00dfff55;
+}
+
+#connectionText {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* MAIN */
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 25px 20px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 55px 12px 35px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 55px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #fff, #20c8ff, #8beaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.hero p {
+  color: var(--muted);
+}
+
+/* PANELS */
+
+.panel,
+#offlineSOS,
+#offlineSOS + section {
+  background: linear-gradient(145deg, #14243a, #0a1425);
+  border: 1px solid rgba(32, 200, 255, 0.22);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 22px 0;
+  box-shadow: 0 12px 35px #0005;
+  transition: 0.25s ease;
+}
+
+.panel:hover {
+  border-color: rgba(32, 200, 255, 0.55);
+  box-shadow: 0 12px 35px #00bfff16;
+}
+
+.panel h2 {
+  color: var(--blue);
+  font-size: 21px;
+  margin-bottom: 16px;
+}
+
+.panel p {
+  color: #c0cee0;
+  line-height: 1.7;
+}
+
+/* BUTTONS */
+
+button {
+  min-height: 48px;
+  padding: 13px 18px;
+  border: 1px solid #ffffff18;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* SOS BUTTON */
+
+#sosButton,
+#simulateEmergency {
+  background: linear-gradient(110deg, #d10e35, #ff4264);
+  color: white;
+  box-shadow: 0 5px 22px #ff315533;
+  border: 1px solid #ff8095;
+}
+
+#sosButton {
+  min-height: 58px;
+  font-size: 17px;
+}
+
+/* ACTION BUTTONS */
+
+#startDetection,
+#startVoice,
+#startGlassDetection {
+  background: linear-gradient(110deg, #087b68, #00bd91);
+}
+
+#getLocationBtn,
+#enableAudioBtn {
+  background: linear-gradient(110deg, #087cff, #00c8ff);
+}
+
+#cancelAlert,
+#stopVoice,
+#stopGlassDetection,
+#endSOS,
+#cancelSentSOS,
+#stopAlarmBtn {
+  background: linear-gradient(110deg, #293c58, #465e7e);
+}
+
+/* STATUS */
+
+#internetStatus,
+#systemStatus,
+#detectionStatus,
+#voiceStatus,
+#locationStatus,
+#glassStatus,
+#bluetoothStatus,
+#bluetoothDevice,
+#sosStatus {
+  background: #071322;
+  border: 1px solid #20c8ff30;
+  border-radius: 11px;
+  padding: 12px 15px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* LIVE LOCATION */
+
+#liveLocationTab {
+  border-color: #00dfa066;
+  box-shadow: 0 0 25px #00dfa012;
+}
+
+#liveLocationTab h2 {
+  color: var(--green);
+}
+
+#liveLocationList {
+  overflow-wrap: anywhere;
+}
+
+/* ALERT HISTORY */
+
+#alertList {
+  background: #081426;
+  border: 1px solid #ff426433;
+  border-radius: 13px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+
+#alertList p {
+  background: #ffffff08;
+  border-left: 4px solid var(--red);
+  border-radius: 10px;
+  padding: 13px !important;
+  margin: 10px 0;
+}
+
+#alertList a {
+  color: var(--cyan);
+  font-weight: bold;
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea {
+  background: #081426;
+  color: white;
+  border: 1px solid #20c8ff55;
+  border-radius: 10px;
+  padding: 11px;
+  max-width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #20c8ff88;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 45px;
+  padding: 28px 15px;
+  text-align: center;
+  color: var(--muted);
+  background: #07101f;
+  border-top: 1px solid #20c8ff25;
+}
+
+/* MOBILE APP LOOK */
+
+@media (max-width: 600px) {
+  header {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+
+  header h2 {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  #connectionText {
+    font-size: 11px;
+  }
+
+  main {
+    padding: 15px 12px;
+  }
+
+  .hero {
+    padding: 38px 5px 25px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .panel,
+  #offlineSOS,
+  #offlineSOS + section {
+    padding: 19px;
+    margin: 17px 0;
+    border-radius: 16px;
+  }
+
+  .panel h2 {
+    font-size: 19px;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 11px;
+    min-height: 48px;
+  }
+
+  #sosButton {
+    min-height: 58px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
