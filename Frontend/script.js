@@ -148,9 +148,7 @@ if (liveList) {
   liveList.replaceChildren();
 }
 
-const hasReceivedSOS = alerts.some(
-  alertData => alertData.senderId !== radarClientId
-);
+const hasReceivedSOS = activeLiveLocationAlert !== null;
 
 if (liveTab) {
   liveTab.hidden = !hasReceivedSOS;
