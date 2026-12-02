@@ -495,8 +495,8 @@ const saved = saveAlert(
 
       detectionMessage.textContent = saved
   ? source === "sound"
-    ? "EMERGENCY SOUND ALERT SAVED!"
-    : "EMERGENCY SOUND ALERT RECORDED."
+    ? "EMERGENCY SOUND ALERT RECORDED."
+: "TEST ALERT SAVED LOCALLY."
   : "Could not save alert.";
 
     }
