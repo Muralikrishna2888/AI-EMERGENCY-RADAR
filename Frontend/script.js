@@ -42,7 +42,8 @@ let voiceActive = false;
 
 let alerts = [];
 let lastSentAlertTimestamp = null;
-let lastSentAlertKey = null;
+let lastSentAlertKey =
+  localStorage.getItem("lastSentAlertKey") || null;
 try {
   alerts = JSON.parse(
     localStorage.getItem("emergencyAlerts") || "[]"
