@@ -18,6 +18,7 @@ const startDetection = $("startDetection");
 const simulateEmergency = $("simulateEmergency");
 const cancelAlert = $("cancelAlert");
 const endSOS = $("endSOS");
+const cancelSentSOS = $("cancelSentSOS");
 
 const detectionStatus = $("detectionStatus");
 const detectionMessage = $("detectionMessage");
@@ -174,12 +175,16 @@ if (liveTab) {
     const isReceived =
       alertData.senderId !== radarClientId;
 
-    item.textContent =
-      (isReceived ? "SOS RECEIVED" : "SOS SENT") +
-      " | " +
-      alertData.time +
-      " | " +
-      alertData.status;
+   item.textContent =
+  (alertData.type === "SOS_CANCELLED"
+    ? "SOS CANCELLED"
+    : isReceived
+      ? "SOS RECEIVED"
+      : "SOS SENT") +
+  " | " +
+  alertData.time +
+  " | " +
+  alertData.status;
 
   if (
   isReceived &&
@@ -454,6 +459,45 @@ endSOS.addEventListener("click", () => {
     "SOS ENDED. Live location sharing stopped.";
 
   alert("SOS ENDED");
+});
+cancelSentSOS.addEventListener("click", async () => {
+  if (!lastSentAlertKey) {
+    alert("No active Firebase SOS found to cancel.");
+    return;
+  }
+
+  try {
+    const connected = await window.firebaseReady;
+
+    if (!connected || !window.fbPush || !window.fbRef) {
+      alert("Firebase connection unavailable.");
+      return;
+    }
+
+    const alertsRef = window.fbRef(
+      window.firebaseDB,
+      "demoAlerts"
+    );
+
+    await window.fbPush(alertsRef, {
+      type: "SOS_CANCELLED",
+      referenceKey: lastSentAlertKey,
+      senderId: radarClientId,
+      timestamp: Date.now(),
+      time: new Date().toLocaleString(),
+      status: "FALSE ALARM - SOS CANCELLED"
+    });
+
+    lastSentAlertKey = null;
+    lastSentAlertTimestamp = null;
+
+    detectionMessage.textContent =
+      "SOS cancellation message sent.";
+
+  } catch (error) {
+    console.error("SOS cancellation error:", error);
+    alert("Could not send cancellation message.");
+  }
 });
 // =================================
 // VOICE DETECTION
@@ -956,15 +1000,43 @@ window.addEventListener("load", () => {
             ([id]) => !previousAlertIds.has(id)
           );
 
-          const receivedAlerts = newAlerts.filter(
-            ([id, alertData]) =>
-              alertData.senderId !== radarClientId
-          );
+         const receivedAlerts = newAlerts.filter(
+  ([id, alertData]) =>
+    alertData.senderId !== radarClientId &&
+    alertData.type !== "SOS_CANCELLED"
+);
 
           const sentAlerts = newAlerts.filter(
             ([id, alertData]) =>
               alertData.senderId === radarClientId
           );
+          const cancellationAlerts = newAlerts.filter(
+  ([id, alertData]) =>
+    alertData.senderId !== radarClientId &&
+    alertData.type === "SOS_CANCELLED"
+);
+          if (cancellationAlerts.length > 0) {
+  const latestCancellation =
+    cancellationAlerts[cancellationAlerts.length - 1][1];
+
+  if (
+    activeLiveLocationAlert &&
+    activeLiveLocationAlert.firebaseKey ===
+      latestCancellation.referenceKey
+  ) {
+    activeLiveLocationAlert = null;
+    stopSiren();
+
+    const banner = $("receiverBanner");
+
+    if (banner) {
+      banner.textContent =
+        "SOS CANCELLED - FALSE ALARM";
+      banner.classList.remove("sos-active");
+      banner.classList.remove("sos-sent");
+    }
+  }
+}
 
           const banner = $("receiverBanner");
 
@@ -981,7 +1053,12 @@ window.addEventListener("load", () => {
           }
 
           if (receivedAlerts.length > 0) {
-           activeLiveLocationAlert = receivedAlerts[receivedAlerts.length - 1][1];
+          const latestReceived = receivedAlerts[receivedAlerts.length - 1];
+
+activeLiveLocationAlert = {
+  ...latestReceived[1],
+  firebaseKey: latestReceived[0]
+};
             if (banner) {
               banner.textContent =
             "NEW SOS ALERT RECEIVED!";
