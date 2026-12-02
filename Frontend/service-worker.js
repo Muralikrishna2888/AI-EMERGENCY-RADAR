@@ -1,4 +1,4 @@
-const CACHE_NAME = "radar-cache-v7";
+const CACHE_NAME = "radar-cache-v10";
 
 const FILES = [
   "./",
