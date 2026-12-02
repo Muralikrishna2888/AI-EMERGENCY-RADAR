@@ -248,7 +248,7 @@ if (liveList) {
 });
       item.appendChild(mapLink);
       item.appendChild(locationInfo);
-
+  
       if (window.firebaseReady) {
   window.firebaseReady.then((connected) => {
 
@@ -324,10 +324,11 @@ if (liveList) {
 
     liveLocationUnsubscribers.push(unsubscribe);
 
-  });
+});
+      }
       }
 
-    item.style.padding = "12px";
+item.style.padding = "12px";
     item.style.marginBottom = "10px";
     item.style.color = "#ff7187";
 
