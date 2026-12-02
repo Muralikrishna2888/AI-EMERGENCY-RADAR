@@ -1260,7 +1260,6 @@ if (
   activeLiveLocationAlert &&
   activeLiveLocationAlert.firebaseKey ===
     latestCancellation.referenceKey
-)
 ) {
     activeLiveLocationAlert = null;
     stopSiren();
