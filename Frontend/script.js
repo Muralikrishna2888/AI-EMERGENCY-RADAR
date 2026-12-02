@@ -240,23 +240,31 @@ if (liveList) {
 mapLink.addEventListener("click", (event) => {
   event.preventDefault();
 
-  if (liveTab) {
-    liveTab.hidden = false;
-    liveTab.style.display = "block";
+  const locationRef = window.fbRef(
+    window.firebaseDB,
+    "liveLocations/" + alertData.senderId
+  );
 
-    setTimeout(() => {
-      liveTab.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+  window.fbGet(locationRef).then((snapshot) => {
+    const location = snapshot.val();
 
-      if (liveMap) {
-        liveMap.invalidateSize();
-        liveMap.panTo(liveMarker.getLatLng());
-      }
-    }, 300);
-  }
+    if (
+      location &&
+      location.latitude != null &&
+      location.longitude != null
+    ) {
+      const url =
+        "https://www.google.com/maps?q=" +
+        location.latitude + "," +
+        location.longitude;
+
+      window.open(url, "_blank");
+    } else {
+      alert("Live location is not available yet.");
+    }
+  });
 });
+
 
       item.appendChild(mapLink);
       item.appendChild(locationInfo);
