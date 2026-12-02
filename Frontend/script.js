@@ -236,35 +236,15 @@ if (liveList) {
       locationInfo.style.marginTop = "8px";
 
       
+mapLink.target = "_blank";
+mapLink.rel = "noopener";
 
 mapLink.addEventListener("click", (event) => {
-  event.preventDefault();
-
-  const locationRef = window.fbRef(
-    window.firebaseDB,
-    "liveLocations/" + alertData.senderId
-  );
-
-  window.fbGet(locationRef).then((snapshot) => {
-    const location = snapshot.val();
-
-    if (
-      location &&
-      location.latitude != null &&
-      location.longitude != null
-    ) {
-      const url =
-        "https://www.google.com/maps?q=" +
-        location.latitude + "," +
-        location.longitude;
-
-      window.open(url, "_blank");
-    } else {
-      alert("Live location is not available yet.");
-    }
-  });
+  if (mapLink.getAttribute("href") === "#") {
+    event.preventDefault();
+    alert("Live location is not available yet.");
+  }
 });
-
 
       item.appendChild(mapLink);
       item.appendChild(locationInfo);
