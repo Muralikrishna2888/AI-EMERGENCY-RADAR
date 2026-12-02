@@ -1195,6 +1195,42 @@ window.addEventListener("load", () => {
         }
 
         const entries = Object.entries(data);
+                if (!initialSnapshotReceived) {
+          const cancelledKeys = new Set(
+            entries
+              .filter(([id, item]) => item.type === "SOS_CANCELLED")
+              .map(([id, item]) => item.referenceKey)
+          );
+
+          const pendingAlerts = entries
+            .filter(([id, item]) =>
+              item.senderId !== radarClientId &&
+              item.type !== "SOS_CANCELLED" &&
+              !cancelledKeys.has(id) &&
+              Date.now() - Number(item.timestamp) <= 30 * 60 * 1000
+            )
+            .sort((a, b) =>
+              Number(b[1].timestamp) - Number(a[1].timestamp)
+            );
+
+          if (pendingAlerts.length > 0) {
+            const latest = pendingAlerts[0];
+
+            activeLiveLocationAlert = {
+              ...latest[1],
+              firebaseKey: latest[0]
+            };
+
+            const banner = $("receiverBanner");
+
+            if (banner) {
+              banner.textContent = "NEW SOS ALERT RECEIVED!";
+              banner.classList.add("sos-active");
+            }
+
+            startSiren();
+          }
+                }
 
         if (initialSnapshotReceived) {
           const newAlerts = entries.filter(
