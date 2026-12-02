@@ -213,19 +213,18 @@ trackerItem.style.marginBottom = "10px";
 trackerItem.style.border = "1px solid #00d9ff";
 trackerItem.style.borderRadius = "8px";
 
-const mapFrame = document.createElement("iframe");
+const mapContainer = document.createElement("div");
 
-mapFrame.style.width = "100%";
-mapFrame.style.height = "300px";
-mapFrame.style.border = "0";
-mapFrame.style.borderRadius = "10px";
+mapContainer.style.width = "100%";
+mapContainer.style.height = "350px";
+mapContainer.style.borderRadius = "10px";
+mapContainer.style.background = "#101827";
 
-mapFrame.src = "about:blank";
-mapFrame.loading = "lazy";
-mapFrame.allowFullscreen = true;
+trackerItem.appendChild(mapContainer);
 
-trackerItem.appendChild(mapFrame);
-
+let liveMap = null;
+let liveMarker = null;
+    
 if (liveList) {
   liveList.appendChild(trackerItem);
 }
@@ -233,100 +232,100 @@ if (liveList) {
       locationInfo.style.display = "block";
       locationInfo.style.marginTop = "8px";
 
-      mapLink.addEventListener("click", async (event) => {
-        event.preventDefault();
+      mapLink.addEventListener("click", (event) => {
+  event.preventDefault();
 
-        try {
-          if (!window.firebaseReady || !window.fbGet) {
-            window.alert("Firebase is not ready.");
-            return;
-          }
+  mapContainer.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 
-          const connected = await window.firebaseReady;
-
-          if (!connected) {
-            window.alert("Firebase connection failed.");
-            return;
-          }
-
-          const liveRef = window.fbRef(
-            window.firebaseDB,
-            "liveLocations/" + alertData.senderId
-          );
-
-          const snapshot = await window.fbGet(liveRef);
-          const location =
-            snapshot.val() || alertData.location;
-
-          if (
-            location &&
-            location.latitude != null &&
-            location.longitude != null
-          ) {
-            const mapURL =
-              "https://www.google.com/maps?q=" +
-              location.latitude + "," +
-              location.longitude;
-
-            window.location.assign(mapURL);
-          } else {
-            window.alert("Sender GPS location is not available yet.");
-          }
-
-       
-         } catch (error) {
-        console.error("Map error:", error);
-        window.alert("ERROR: " + error.message);
-        }
-      });
-
+  if (liveMap) {
+    setTimeout(() => {
+      liveMap.invalidateSize();
+    }, 300);
+  }
+});
       item.appendChild(mapLink);
       item.appendChild(locationInfo);
 
       if (window.firebaseReady) {
-        window.firebaseReady.then((connected) => {
-          if (
-            !connected ||
-            !window.fbOnValue ||
-            !alertData.senderId
-          ) return;
+  window.firebaseReady.then((connected) => {
 
-          const liveRef = window.fbRef(
-            window.firebaseDB,
-            "liveLocations/" + alertData.senderId
-          );
+    if (
+      !connected ||
+      !window.fbOnValue ||
+      !alertData.senderId
+    ) return;
 
-          const unsubscribe = window.fbOnValue(
-            liveRef,
-            (snapshot) => {
-              const location = snapshot.val();
+    const liveRef = window.fbRef(
+      window.firebaseDB,
+      "liveLocations/" + alertData.senderId
+    );
 
-              if (
-                location &&
-                location.latitude != null &&
-                location.longitude != null
-              ) {
-                locationInfo.textContent =
-                  "LIVE LOCATION: " +
-                  Number(location.latitude).toFixed(6) +
-                  ", " +
-                  Number(location.longitude).toFixed(6);
-                mapFrame.src =
-  "https://www.google.com/maps?q=" +
-  location.latitude + "," +
-  location.longitude +
-  "&output=embed";
-              } else {
-                locationInfo.textContent =
-                  "Location: Waiting for sender GPS...";
+    const unsubscribe = window.fbOnValue(
+      liveRef,
+      (snapshot) => {
+
+        const location = snapshot.val();
+
+        if (
+          location &&
+          location.latitude != null &&
+          location.longitude != null
+        ) {
+
+          const lat = Number(location.latitude);
+          const lng = Number(location.longitude);
+
+          locationInfo.textContent =
+            "LIVE LOCATION: " +
+            lat.toFixed(6) +
+            ", " +
+            lng.toFixed(6);
+
+          if (!liveMap) {
+
+            liveMap = L.map(mapContainer).setView(
+              [lat, lng],
+              16
+            );
+
+            L.tileLayer(
+              "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+              {
+                attribution: "&copy; OpenStreetMap"
               }
-            }
-          );
+            ).addTo(liveMap);
 
-          liveLocationUnsubscribers.push(unsubscribe);
-        });
+            liveMarker = L.marker([lat, lng])
+              .addTo(liveMap);
+
+            setTimeout(() => {
+              liveMap.invalidateSize();
+            }, 300);
+
+          } else {
+
+            liveMarker.setLatLng([lat, lng]);
+            liveMap.panTo([lat, lng]);
+
+          }
+
+        } else {
+
+          locationInfo.textContent =
+            "Location: Waiting for sender GPS...";
+
+        }
+
       }
-    }
+    );
+
+    liveLocationUnsubscribers.push(unsubscribe);
+
+  });
+      }
 
     item.style.padding = "12px";
     item.style.marginBottom = "10px";
