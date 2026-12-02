@@ -450,13 +450,46 @@ stopLiveLocationTracking();
 
 });
 
-endSOS.addEventListener("click", () => {
-  stopLiveLocationTracking();
+endSOS.addEventListener("click", async () => {
+  if (!lastSentAlertKey) {
+    alert("No active Firebase SOS found.");
+    return;
+  }
 
-  detectionMessage.textContent =
-    "SOS ENDED. Live location sharing stopped.";
+  try {
+    const connected = await window.firebaseReady;
 
-  alert("SOS ENDED");
+    if (!connected || !window.fbPush || !window.fbRef) {
+      alert("Firebase connection unavailable.");
+      return;
+    }
+
+    const alertsRef = window.fbRef(
+      window.firebaseDB,
+      "demoAlerts"
+    );
+
+    await window.fbPush(alertsRef, {
+      type: "SOS_CANCELLED",
+      referenceKey: lastSentAlertKey,
+      senderId: radarClientId,
+      timestamp: Date.now(),
+      time: new Date().toLocaleString(),
+      status: "SOS ENDED"
+    });
+
+    lastSentAlertKey = null;
+    lastSentAlertTimestamp = null;
+
+    stopLiveLocationTracking();
+
+    detectionMessage.textContent =
+      "SOS ENDED. Cancellation sent.";
+
+  } catch (error) {
+    console.error("END SOS error:", error);
+    alert("Could not end SOS.");
+  }
 });
 cancelSentSOS.addEventListener("click", async () => {
   if (!lastSentAlertKey) {
