@@ -139,141 +139,146 @@ function saveAlert(message) {
 let liveLocationUnsubscribers = [];
 
 function showAlerts() {
-
   alertList.replaceChildren();
-  
-liveLocationUnsubscribers.forEach(unsubscribe => {
-  unsubscribe();
-});
-liveLocationUnsubscribers = [];
-  
+
+  liveLocationUnsubscribers.forEach(unsubscribe => {
+    unsubscribe();
+  });
+  liveLocationUnsubscribers = [];
 
   if (alerts.length === 0) {
     alertList.textContent = "No alerts yet.";
     return;
   }
 
-  alerts.forEach(alert => {
-
+  alerts.forEach(alertData => {
     const item = document.createElement("p");
-    const alertDirection =
-  alert.senderId === radarClientId
-    ? "SOS SENT"
-    : "SOS RECEIVED";
+
+    const isReceived =
+      alertData.senderId !== radarClientId;
 
     item.textContent =
-  alertDirection +
-  " | " +
-  alert.time +
-  " | " +
-  alert.status;
+      (isReceived ? "SOS RECEIVED" : "SOS SENT") +
+      " | " +
+      alertData.time +
+      " | " +
+      alertData.status;
 
+    if (isReceived) {
+      const mapLink = document.createElement("a");
 
-if (alertDirection === "SOS RECEIVED") {
-  const mapLink = document.createElement("a");
+      mapLink.textContent = "📍 VIEW LIVE LOCATION";
+      mapLink.href = "#";
+      mapLink.style.display = "block";
+      mapLink.style.marginTop = "12px";
+      mapLink.style.padding = "10px";
+      mapLink.style.color = "#00d9ff";
+      mapLink.style.fontWeight = "bold";
+      mapLink.style.border = "1px solid #00d9ff";
+      mapLink.style.borderRadius = "8px";
 
-  mapLink.textContent = "📍 VIEW LIVE LOCATION";
-  mapLink.href = "#";
-  mapLink.style.display = "block";
-  mapLink.style.marginTop = "8px";
-  mapLink.style.color = "#00d9ff";
-  mapLink.style.fontWeight = "bold";
+      const locationInfo = document.createElement("small");
+      locationInfo.textContent = "Location: Waiting for GPS...";
+      locationInfo.style.display = "block";
+      locationInfo.style.marginTop = "8px";
 
-  mapLink.addEventListener("click", async (event) => {
-    event.preventDefault();
+      mapLink.addEventListener("click", async (event) => {
+        event.preventDefault();
 
-    const mapWindow = window.open("about:blank", "_blank");
+        try {
+          if (!window.firebaseReady || !window.fbGet) {
+            window.alert("Firebase is not ready.");
+            return;
+          }
 
-    if (!mapWindow) {
-      alert("Please allow pop-ups to open the map.");
-      return;
-    }
+          const connected = await window.firebaseReady;
 
-    try {
-      const liveRef = window.fbRef(
-        window.firebaseDB,
-        "liveLocations/" + alert.senderId
-      );
+          if (!connected) {
+            window.alert("Firebase connection failed.");
+            return;
+          }
 
-      const snapshot = await window.fbGet(liveRef);
-      const location = snapshot.val();
+          const liveRef = window.fbRef(
+            window.firebaseDB,
+            "liveLocations/" + alertData.senderId
+          );
 
-      if (
-        location &&
-        location.latitude &&
-        location.longitude
-      ) {
-        mapWindow.location.href =
-          "https://www.google.com/maps?q=" +
-          location.latitude +
-          "," +
-          location.longitude;
-      } else {
-        mapWindow.close();
-        alert("Sender location is not available yet.");
-      }
-    } catch (error) {
-      mapWindow.close();
-      alert("Could not load live location.");
-    }
-  });
-
-  item.appendChild(mapLink);
- 
-  const locationInfo = document.createElement("small");
-
-  locationInfo.textContent = "Location: Waiting for sender...";
-  locationInfo.style.display = "block";
-  locationInfo.style.marginTop = "6px";
-  locationInfo.style.color = "#ffffff";
-
-  item.appendChild(locationInfo);
-
-  if (window.firebaseReady) {
-    window.firebaseReady.then((isConnected) => {
-      if (!isConnected || !window.fbOnValue) return;
-
-      const liveRef = window.fbRef(
-        window.firebaseDB,
-        "liveLocations/" + alert.senderId
-      );
-
-      const unsubscribe = window.fbOnValue(
-        liveRef,
-        (snapshot) => {
-          const location = snapshot.val();
+          const snapshot = await window.fbGet(liveRef);
+          const location =
+            snapshot.val() || alertData.location;
 
           if (
             location &&
             location.latitude != null &&
             location.longitude != null
           ) {
-            locationInfo.textContent =
-              "LIVE: " +
-              Number(location.latitude).toFixed(6) +
-              ", " +
-              Number(location.longitude).toFixed(6);
-          } else {
-            locationInfo.textContent =
-              "Location: Waiting for GPS...";
-          }
-        }
-      );
+            const mapURL =
+              "https://www.google.com/maps?q=" +
+              location.latitude + "," +
+              location.longitude;
 
-      liveLocationUnsubscribers.push(unsubscribe);
-    });
-  }
-  
-}
+            window.location.assign(mapURL);
+          } else {
+            window.alert("Sender GPS location is not available yet.");
+          }
+
+        } catch (error) {
+          console.error("Map error:", error);
+          window.alert("Could not open sender location.");
+        }
+      });
+
+      item.appendChild(mapLink);
+      item.appendChild(locationInfo);
+
+      if (window.firebaseReady) {
+        window.firebaseReady.then((connected) => {
+          if (
+            !connected ||
+            !window.fbOnValue ||
+            !alertData.senderId
+          ) return;
+
+          const liveRef = window.fbRef(
+            window.firebaseDB,
+            "liveLocations/" + alertData.senderId
+          );
+
+          const unsubscribe = window.fbOnValue(
+            liveRef,
+            (snapshot) => {
+              const location = snapshot.val();
+
+              if (
+                location &&
+                location.latitude != null &&
+                location.longitude != null
+              ) {
+                locationInfo.textContent =
+                  "LIVE LOCATION: " +
+                  Number(location.latitude).toFixed(6) +
+                  ", " +
+                  Number(location.longitude).toFixed(6);
+              } else {
+                locationInfo.textContent =
+                  "Location: Waiting for sender GPS...";
+              }
+            }
+          );
+
+          liveLocationUnsubscribers.push(unsubscribe);
+        });
+      }
+    }
 
     item.style.padding = "12px";
     item.style.marginBottom = "10px";
     item.style.color = "#ff7187";
 
     alertList.appendChild(item);
-
   });
 }
+
 
 // =================================
 // MANUAL TEST SOS
