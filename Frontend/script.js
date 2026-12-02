@@ -277,6 +277,9 @@ mapLink.addEventListener("click", (event) => {
 
           const lat = Number(location.latitude);
           const lng = Number(location.longitude);
+         
+          mapLink.href =
+  "https://www.google.com/maps?q=" + lat + "," + lng;
 
           locationInfo.textContent =
             "LIVE LOCATION: " +
