@@ -222,8 +222,11 @@ mapContainer.style.background = "#101827";
 
 trackerItem.appendChild(mapContainer);
 
+
 let liveMap = null;
 let liveMarker = null;
+let markerAnimationFrame = null;
+
     
 if (liveList) {
   liveList.appendChild(trackerItem);
@@ -305,12 +308,55 @@ if (liveList) {
               liveMap.invalidateSize();
             }, 300);
 
-          } else {
+          
+} else {
 
-            liveMarker.setLatLng([lat, lng]);
-            liveMap.panTo([lat, lng]);
+  if (markerAnimationFrame !== null) {
+    cancelAnimationFrame(markerAnimationFrame);
+  }
 
-          }
+  const startPosition = liveMarker.getLatLng();
+  const endPosition = L.latLng(lat, lng);
+  const startTime = performance.now();
+  const duration = 1200;
+
+  function animateMarker(currentTime) {
+    const progress = Math.min(
+      (currentTime - startTime) / duration,
+      1
+    );
+
+    const smoothProgress =
+      progress * progress * (3 - 2 * progress);
+
+    const currentLat =
+      startPosition.lat +
+      (endPosition.lat - startPosition.lat) * smoothProgress;
+
+    const currentLng =
+      startPosition.lng +
+      (endPosition.lng - startPosition.lng) * smoothProgress;
+
+    liveMarker.setLatLng([currentLat, currentLng]);
+
+    if (progress < 1) {
+      markerAnimationFrame =
+        requestAnimationFrame(animateMarker);
+    } else {
+      markerAnimationFrame = null;
+    }
+  }
+
+  markerAnimationFrame =
+    requestAnimationFrame(animateMarker);
+
+  liveMap.panTo(endPosition, {
+    animate: true,
+    duration: 1
+  });
+
+}
+
 
         } else {
 
