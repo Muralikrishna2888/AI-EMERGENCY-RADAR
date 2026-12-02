@@ -392,6 +392,14 @@ stopLiveLocationTracking();
 
 });
 
+endSOS.addEventListener("click", () => {
+  stopLiveLocationTracking();
+
+  detectionMessage.textContent =
+    "SOS ENDED. Live location sharing stopped.";
+
+  alert("SOS ENDED");
+});
 // =================================
 // VOICE DETECTION
 // =================================
