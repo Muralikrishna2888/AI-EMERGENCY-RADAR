@@ -982,6 +982,7 @@ window.addEventListener("load", () => {
           }
 
           if (receivedAlerts.length > 0) {
+            activeLiveLocationAlert = receivedAlerts[0][1];
             if (banner) {
               banner.textContent =
             "NEW SOS ALERT RECEIVED!";
