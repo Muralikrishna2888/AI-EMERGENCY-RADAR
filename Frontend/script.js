@@ -448,62 +448,82 @@ startDetection.addEventListener("click", () => {
 
 function startCountdown(source = "manual") {
 
+function startCountdown(source = "manual") {
+
   if (!monitoringActive && source !== "sound") {
-    detectionMessage.textContent =
-      "Start monitoring first.";
+    detectionMessage.textContent = "Start monitoring first.";
     return;
   }
 
   if (countdownTimer !== null) return;
 
   countdown = 10;
-startLiveLocationTracking();
-  
+  let gpsWaitSeconds = 15;
+  const gpsRequestStartedAt = Date.now();
+
+  startLiveLocationTracking();
+
   detectionMessage.textContent =
-  source === "sound"
-    ? "POSSIBLE EMERGENCY SOUND! SOS in 10 seconds."
-    : "TEST EVENT DETECTED! Alert in 10 seconds.";
+    source === "sound"
+      ? "POSSIBLE EMERGENCY SOUND! SOS in 10 seconds."
+      : "TEST EVENT DETECTED! Alert in 10 seconds.";
 
   countdownTimer = setInterval(() => {
 
-    countdown--;
-
     if (countdown > 0) {
+      countdown--;
 
       detectionMessage.textContent =
-  (source === "sound"
-    ? "EMERGENCY SOUND SOS in "
-    : "TEST SOS in ") +
-  countdown +
-  " seconds. Press CANCEL to stop.";
+        (source === "sound" ? "EMERGENCY SOUND SOS in " : "TEST SOS in ") +
+        countdown +
+        " seconds. Press CANCEL to stop.";
 
-    } else {
+      return;
+    }
+
+    if (
+      latestGPSLocation &&
+      latestGPSLocation.timestamp >= gpsRequestStartedAt
+    ) {
 
       clearInterval(countdownTimer);
       countdownTimer = null;
 
-      
-const saved = saveAlert(
-  source === "sound"
-    ? navigator.onLine
-      ? "Emergency sound detected - demo SOS sync requested"
-      : "Emergency sound detected - demo SOS saved offline, not sent"
-    : navigator.onLine
-      ? "Automatic demo alert - Sent to Firebase"
-      : "Automatic demo alert - Saved offline, not sent"
-);
-
+      const saved = saveAlert(
+        source === "sound"
+          ? navigator.onLine
+            ? "Emergency sound detected - demo SOS sync requested"
+            : "Emergency sound detected - demo SOS saved offline, not sent"
+          : navigator.onLine
+            ? "Automatic demo alert - Sent to Firebase"
+            : "Automatic demo alert - Saved offline, not sent"
+      );
 
       detectionMessage.textContent = saved
-  ? source === "sound"
-    ? "EMERGENCY SOUND ALERT RECORDED."
-: "TEST ALERT SAVED LOCALLY."
-  : "Could not save alert.";
+        ? source === "sound"
+          ? "EMERGENCY SOUND ALERT RECORDED."
+          : "TEST ALERT SAVED LOCALLY."
+        : "Could not save alert.";
 
+      return;
+    }
+
+    gpsWaitSeconds--;
+
+    if (gpsWaitSeconds > 0) {
+      detectionMessage.textContent =
+        "GPS LOCATION WAITING... " +
+        gpsWaitSeconds +
+        " seconds. Press CANCEL to stop.";
+    } else {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+
+      detectionMessage.textContent =
+        "GPS LOCATION NOT AVAILABLE. SOS NOT SENT.";
     }
 
   }, 1000);
-
 }
 
 simulateEmergency.addEventListener(
