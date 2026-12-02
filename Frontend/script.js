@@ -177,7 +177,12 @@ if (liveTab) {
       " | " +
       alertData.status;
 
-   if (isReceived && alertData === activeLiveLocationAlert) {
+  if (
+  isReceived &&
+  activeLiveLocationAlert &&
+  alertData.senderId === activeLiveLocationAlert.senderId &&
+  alertData.timestamp === activeLiveLocationAlert.timestamp
+) {
       const mapLink = document.createElement("a");
 
       mapLink.textContent = "📍 VIEW LIVE LOCATION";
@@ -942,6 +947,7 @@ window.addEventListener("load", () => {
 
         if (!data) {
           alerts = [];
+          activeLiveLocationAlert = null;
           previousAlertIds.clear();
           showAlerts();
           initialSnapshotReceived = true;
@@ -980,7 +986,7 @@ window.addEventListener("load", () => {
           }
 
           if (receivedAlerts.length > 0) {
-            activeLiveLocationAlert = receivedAlerts[0][1];
+           activeLiveLocationAlert = receivedAlerts[receivedAlerts.length - 1][1];
             if (banner) {
               banner.textContent =
             "NEW SOS ALERT RECEIVED!";
