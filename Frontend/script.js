@@ -524,10 +524,9 @@ function startCountdown(source = "manual") {
   }, 1000);
 }
 
-simulateEmergency.addEventListener(
-  "click",
-  startCountdown
-);
+simulateEmergency.addEventListener("click", () => {
+  startCountdown("manual");
+});
 
 // =================================
 // CANCEL ALERT
