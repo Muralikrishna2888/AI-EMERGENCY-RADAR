@@ -315,12 +315,18 @@ const accuracy = Number(location.accuracy || 0);
 
             liveMarker = L.marker([lat, lng])
               .addTo(liveMap);
+                    accuracyCircle = L.circle([lat, lng], {
+              radius: Math.max(accuracy, 5),
+              color: "#00d9ff",
+              fillColor: "#00d9ff",
+              fillOpacity: 0.15,
+              weight: 2
+            }).addTo(liveMap);
 
             setTimeout(() => {
               liveMap.invalidateSize();
             }, 300);
-
-          
+         
 } else {
 
   if (markerAnimationFrame !== null) {
