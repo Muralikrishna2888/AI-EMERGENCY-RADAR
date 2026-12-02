@@ -384,7 +384,8 @@ cancelAlert.addEventListener("click", () => {
     countdownTimer = null;
 
   }
-
+  
+stopLiveLocationTracking();
   detectionMessage.textContent =
     "Test alert cancelled.";
 
