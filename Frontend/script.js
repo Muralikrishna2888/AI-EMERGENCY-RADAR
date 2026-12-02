@@ -141,6 +141,11 @@ let liveLocationUnsubscribers = [];
 function showAlerts() {
   alertList.replaceChildren();
   const liveTab = $("liveLocationTab");
+  const liveList = $("liveLocationList");
+
+if (liveList) {
+  liveList.replaceChildren();
+}
 
 const hasReceivedSOS = alerts.some(
   alertData => alertData.senderId !== radarClientId
@@ -187,6 +192,23 @@ if (liveTab) {
       mapLink.style.borderRadius = "8px";
 
       const locationInfo = document.createElement("small");
+      const trackerItem = document.createElement("div");
+trackerItem.style.padding = "12px";
+trackerItem.style.marginBottom = "10px";
+trackerItem.style.border = "1px solid #00d9ff";
+trackerItem.style.borderRadius = "8px";
+
+const senderTitle = document.createElement("p");
+senderTitle.textContent = "SOS SENDER: " + alertData.senderId;
+
+const trackerLocation = document.createElement("p");
+trackerLocation.textContent = "Waiting for live GPS...";
+
+trackerItem.append(senderTitle, trackerLocation);
+
+if (liveList) {
+  liveList.appendChild(trackerItem);
+}
       locationInfo.textContent = "Location: Waiting for GPS...";
       locationInfo.style.display = "block";
       locationInfo.style.marginTop = "8px";
