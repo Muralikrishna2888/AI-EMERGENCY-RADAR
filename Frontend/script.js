@@ -669,11 +669,21 @@ function monitorGlassSound() {
 
  if (level > 35 && Date.now() - glassLastEvent > 5000) {
   glassLastEvent = Date.now();
-}
 
-if (Date.now() - glassLastEvent < 2000) {
+  glassMessage.textContent =
+    "LOUD SOUND DETECTED!";
+
+  if (monitoringActive) {
+    startCountdown();
+  } else {
+    glassMessage.textContent =
+      "Sound detected. Start monitoring first.";
+  }
+
+} else if (Date.now() - glassLastEvent < 2000) {
   glassMessage.textContent =
     "POSSIBLE LOUD SOUND DETECTED (DEMO ONLY).";
+
 } else {
   glassMessage.textContent =
     "Microphone active. Sound level: " + level + "%";
