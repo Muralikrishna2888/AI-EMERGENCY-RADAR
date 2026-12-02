@@ -17,6 +17,7 @@ const sosButton = $("sosButton");
 const startDetection = $("startDetection");
 const simulateEmergency = $("simulateEmergency");
 const cancelAlert = $("cancelAlert");
+const endSOS = $("endSOS");
 
 const detectionStatus = $("detectionStatus");
 const detectionMessage = $("detectionMessage");
