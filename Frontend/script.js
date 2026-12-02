@@ -198,13 +198,18 @@ trackerItem.style.marginBottom = "10px";
 trackerItem.style.border = "1px solid #00d9ff";
 trackerItem.style.borderRadius = "8px";
 
-const senderTitle = document.createElement("p");
-senderTitle.textContent = "SOS SENDER: " + alertData.senderId;
+const mapFrame = document.createElement("iframe");
 
-const trackerLocation = document.createElement("p");
-trackerLocation.textContent = "Waiting for live GPS...";
+mapFrame.style.width = "100%";
+mapFrame.style.height = "300px";
+mapFrame.style.border = "0";
+mapFrame.style.borderRadius = "10px";
 
-trackerItem.append(senderTitle, trackerLocation);
+mapFrame.src = "about:blank";
+mapFrame.loading = "lazy";
+mapFrame.allowFullscreen = true;
+
+trackerItem.appendChild(mapFrame);
 
 if (liveList) {
   liveList.appendChild(trackerItem);
@@ -291,16 +296,14 @@ if (liveList) {
                   Number(location.latitude).toFixed(6) +
                   ", " +
                   Number(location.longitude).toFixed(6);
-                trackerLocation.textContent =
-  "LIVE GPS: " +
-  Number(location.latitude).toFixed(6) +
-  ", " +
-  Number(location.longitude).toFixed(6);
+                mapFrame.src =
+  "https://www.google.com/maps?q=" +
+  location.latitude + "," +
+  location.longitude +
+  "&output=embed";
               } else {
                 locationInfo.textContent =
                   "Location: Waiting for sender GPS...";
-                trackerLocation.textContent =
-                "Waiting for sender GPS...";
               }
             }
           );
