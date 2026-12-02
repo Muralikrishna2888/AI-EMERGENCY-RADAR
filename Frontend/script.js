@@ -159,21 +159,55 @@ function showAlerts() {
   " | " +
   alert.status;
 
-if (alert.location) {
+
+if (alertDirection === "SOS RECEIVED") {
   const mapLink = document.createElement("a");
 
-  mapLink.textContent = "VIEW SOS LOCATION";
-
-  mapLink.href =
-    "https://www.google.com/maps?q=" +
-    alert.location.latitude +
-    "," +
-    alert.location.longitude;
-
-  mapLink.target = "_blank";
-  mapLink.rel = "noopener noreferrer";
+  mapLink.textContent = "📍 VIEW LIVE LOCATION";
+  mapLink.href = "#";
   mapLink.style.display = "block";
   mapLink.style.marginTop = "8px";
+  mapLink.style.color = "#00d9ff";
+  mapLink.style.fontWeight = "bold";
+
+  mapLink.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const mapWindow = window.open("about:blank", "_blank");
+
+    if (!mapWindow) {
+      alert("Please allow pop-ups to open the map.");
+      return;
+    }
+
+    try {
+      const liveRef = window.fbRef(
+        window.firebaseDB,
+        "liveLocations/" + alert.senderId
+      );
+
+      const snapshot = await window.fbGet(liveRef);
+      const location = snapshot.val();
+
+      if (
+        location &&
+        location.latitude &&
+        location.longitude
+      ) {
+        mapWindow.location.href =
+          "https://www.google.com/maps?q=" +
+          location.latitude +
+          "," +
+          location.longitude;
+      } else {
+        mapWindow.close();
+        alert("Sender location is not available yet.");
+      }
+    } catch (error) {
+      mapWindow.close();
+      alert("Could not load live location.");
+    }
+  });
 
   item.appendChild(mapLink);
 }
