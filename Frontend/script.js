@@ -80,6 +80,8 @@ window.addEventListener("offline", updateConnection);
 // ===========// SAVE ALERT // ===========
 
 function saveAlert(message) {
+ 
+  startLiveLocationTracking();
 
   const alertData = {
   type: "TEST_SOS_DEMO",
@@ -652,6 +654,96 @@ getLocationBtn.addEventListener("click", () => {
   );
 
 });
+
+// =================================
+// LIVE GPS TRACKING
+// =================================
+
+let liveLocationWatchId = null;
+
+function startLiveLocationTracking() {
+
+  if (!navigator.geolocation) {
+    locationStatus.textContent =
+      "Live GPS: Not Supported";
+    return;
+  }
+
+  if (liveLocationWatchId !== null) return;
+
+  locationStatus.textContent =
+    "Live GPS: Starting...";
+
+  liveLocationWatchId =
+    navigator.geolocation.watchPosition(
+
+      async (position) => {
+
+        latestGPSLocation = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          timestamp: Date.now()
+        };
+
+        locationStatus.textContent =
+          "Live GPS: ACTIVE";
+
+        locationDetails.textContent =
+          "Latitude: " +
+          latestGPSLocation.latitude +
+          " | Longitude: " +
+          latestGPSLocation.longitude;
+
+        if (navigator.onLine && window.firebaseReady) {
+
+          const connected =
+            await window.firebaseReady;
+
+          if (connected && window.fbSet) {
+
+            const liveRef = window.fbRef(
+              window.firebaseDB,
+              "liveLocations/" + radarClientId
+            );
+
+            await window.fbSet(
+              liveRef,
+              latestGPSLocation
+            );
+
+          }
+        }
+
+      },
+
+      (error) => {
+        locationStatus.textContent =
+          "Live GPS Error: " + error.message;
+      },
+
+      {
+        enableHighAccuracy: true,
+        maximumAge: 0,
+        timeout: 15000
+      }
+
+    );
+}
+
+function stopLiveLocationTracking() {
+
+  if (liveLocationWatchId !== null) {
+
+    navigator.geolocation.clearWatch(
+      liveLocationWatchId
+    );
+
+    liveLocationWatchId = null;
+  }
+
+  locationStatus.textContent =
+    "Live GPS: STOPPED";
+}
 
 // =================================
 // INITIALIZE
