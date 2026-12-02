@@ -106,8 +106,8 @@ function saveAlert(message) {
         window.fbPush(alertsRef, alertData)
           .then((newAlertRef) => {
   lastSentAlertKey = newAlertRef.key;
-            systemStatus.textContent = "System: Demo SOS synced to Firebase";
-          })
+           systemStatus.textContent =
+  "System: Firebase SOS synced - END SOS READY";
           .catch((err) => {
             console.error("Firebase write error:", err);
             systemStatus.textContent = "System: Firebase sync failed";
