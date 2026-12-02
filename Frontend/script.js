@@ -840,6 +840,23 @@ function stopLiveLocationTracking() {
 
   locationStatus.textContent =
     "Live GPS: STOPPED";
+  
+  if (window.firebaseReady) {
+    window.firebaseReady.then(async (isConnected) => {
+      if (
+        !isConnected ||
+        !window.fbRemove ||
+        !window.fbRef
+      ) return;
+
+      const liveRef = window.fbRef(
+        window.firebaseDB,
+        "liveLocations/" + radarClientId
+      );
+
+      await window.fbRemove(liveRef);
+    });
+  }  
 }
 
 // =================================
