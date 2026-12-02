@@ -107,6 +107,7 @@ function saveAlert(message) {
         window.fbPush(alertsRef, alertData)
   .then((newAlertRef) => {
     lastSentAlertKey = newAlertRef.key;
+    localStorage.setItem("lastSentAlertKey", lastSentAlertKey);
 
     systemStatus.textContent =
       "System: Firebase SOS synced - END SOS READY";
