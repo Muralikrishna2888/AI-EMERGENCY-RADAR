@@ -235,20 +235,27 @@ if (liveList) {
       locationInfo.style.display = "block";
       locationInfo.style.marginTop = "8px";
 
-      mapLink.addEventListener("click", (event) => {
+      
+mapLink.addEventListener("click", (event) => {
   event.preventDefault();
 
-  mapContainer.scrollIntoView({
+  if (liveTab) {
+    liveTab.hidden = false;
+  }
+
+  trackerItem.scrollIntoView({
     behavior: "smooth",
     block: "center"
   });
 
-  if (liveMap) {
-    setTimeout(() => {
+  setTimeout(() => {
+    if (liveMap) {
       liveMap.invalidateSize();
-    }, 300);
-  }
+      liveMap.panTo(liveMarker.getLatLng());
+    }
+  }, 500);
 });
+
       item.appendChild(mapLink);
       item.appendChild(locationInfo);
   
