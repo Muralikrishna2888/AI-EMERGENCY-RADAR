@@ -137,6 +137,7 @@ function saveAlert(message) {
 // ========// DISPLAY ALERTS // ========
 
 let liveLocationUnsubscribers = [];
+let activeLiveLocationAlert = null;
 
 function showAlerts() {
   alertList.replaceChildren();
