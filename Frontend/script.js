@@ -87,7 +87,9 @@ function saveAlert(message) {
   startLiveLocationTracking();
 
   const alertData = {
-  type: "TEST_SOS_DEMO",
+  type: message.includes("Emergency sound")
+  ? "EMERGENCY_SOUND_DEMO"
+  : "TEST_SOS_DEMO",
   time: new Date().toLocaleString(),
    timestamp: Date.now(),
   status: message,
@@ -457,7 +459,9 @@ function startCountdown(source = "manual") {
   countdown = 10;
 
   detectionMessage.textContent =
-    "TEST EVENT DETECTED! Alert in 10 seconds.";
+  source === "sound"
+    ? "POSSIBLE EMERGENCY SOUND! SOS in 10 seconds."
+    : "TEST EVENT DETECTED! Alert in 10 seconds.";
 
   countdownTimer = setInterval(() => {
 
@@ -474,15 +478,23 @@ function startCountdown(source = "manual") {
       clearInterval(countdownTimer);
       countdownTimer = null;
 
-      const saved = saveAlert(
-        navigator.onLine
-          ? "Automatic demo alert - Sent to Firebase"
-          : "Automatic demo alert - Saved offline, not sent"
-      );
+      
+const saved = saveAlert(
+  source === "sound"
+    ? navigator.onLine
+      ? "Emergency sound detected - demo SOS sent to Firebase"
+      : "Emergency sound detected - demo SOS saved offline, not sent"
+    : navigator.onLine
+      ? "Automatic demo alert - Sent to Firebase"
+      : "Automatic demo alert - Saved offline, not sent"
+);
+
 
       detectionMessage.textContent = saved
-        ? "TEST ALERT SAVED LOCALLY."
-        : "Could not save alert.";
+  ? source === "sound"
+    ? "EMERGENCY SOUND ALERT SAVED!"
+    : "TEST ALERT SAVED LOCALLY."
+  : "Could not save alert.";
 
     }
 
