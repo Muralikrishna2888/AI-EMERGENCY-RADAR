@@ -275,17 +275,22 @@ mapLink.addEventListener("click", (event) => {
           location.longitude != null
         ) {
 
-          const lat = Number(location.latitude);
-          const lng = Number(location.longitude);
+          
+const lat = Number(location.latitude);
+const lng = Number(location.longitude);
+const accuracy = Number(location.accuracy || 0);
          
           mapLink.href =
   "https://www.google.com/maps?q=" + lat + "," + lng;
 
           locationInfo.textContent =
-            "LIVE LOCATION: " +
-            lat.toFixed(6) +
-            ", " +
-            lng.toFixed(6);
+  "LIVE LOCATION: " +
+  lat.toFixed(6) +
+  ", " +
+  lng.toFixed(6) +
+  " | GPS Accuracy: ±" +
+  accuracy.toFixed(1) +
+  " meters";
 
           if (!liveMap) {
 
@@ -952,11 +957,14 @@ function startLiveLocationTracking() {
 
       async (position) => {
 
-        latestGPSLocation = {
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-          timestamp: Date.now()
-        };
+        
+latestGPSLocation = {
+  latitude: position.coords.latitude,
+  longitude: position.coords.longitude,
+  accuracy: position.coords.accuracy,
+  timestamp: Date.now()
+};
+
 
         locationStatus.textContent =
           "Live GPS: ACTIVE";
