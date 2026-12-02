@@ -140,6 +140,15 @@ let liveLocationUnsubscribers = [];
 
 function showAlerts() {
   alertList.replaceChildren();
+  const liveTab = $("liveLocationTab");
+
+const hasReceivedSOS = alerts.some(
+  alertData => alertData.senderId !== radarClientId
+);
+
+if (liveTab) {
+  liveTab.hidden = !hasReceivedSOS;
+}
 
   liveLocationUnsubscribers.forEach(unsubscribe => {
     unsubscribe();
