@@ -291,6 +291,11 @@ if (liveList) {
                   Number(location.latitude).toFixed(6) +
                   ", " +
                   Number(location.longitude).toFixed(6);
+                trackerLocation.textContent =
+  "LIVE GPS: " +
+  Number(location.latitude).toFixed(6) +
+  ", " +
+  Number(location.longitude).toFixed(6);
               } else {
                 locationInfo.textContent =
                   "Location: Waiting for sender GPS...";
