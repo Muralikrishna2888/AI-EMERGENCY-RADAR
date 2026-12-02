@@ -40,7 +40,8 @@ let voiceActive = false;
 // ==========// LOAD SAVED ALERTS // ==========
 
 let alerts = [];
-
+let lastSentAlertTimestamp = null;
+let lastSentAlertKey = null;
 try {
   alerts = JSON.parse(
     localStorage.getItem("emergencyAlerts") || "[]"
@@ -81,18 +82,20 @@ window.addEventListener("offline", updateConnection);
 // ===========// SAVE ALERT // ===========
 
 function saveAlert(message) {
+  lastSentAlertTimestamp = alertData.timestamp;
  
   startLiveLocationTracking();
 
   const alertData = {
   type: "TEST_SOS_DEMO",
   time: new Date().toLocaleString(),
-  timestamp: Date.now(),
+   timestamp: Date.now(),
   status: message,
   location: latestGPSLocation,
   senderId: radarClientId
 };
-
+ lastSentAlertTimestamp = alertData.timestamp;
+  
   alerts.unshift(alertData);
   alerts = alerts.slice(0, 10);
 
@@ -102,7 +105,8 @@ function saveAlert(message) {
       try {
         const alertsRef = window.fbRef(window.firebaseDB, "demoAlerts");
         window.fbPush(alertsRef, alertData)
-          .then(() => {
+          .then((newAlertRef) => {
+  lastSentAlertKey = newAlertRef.key;
             systemStatus.textContent = "System: Demo SOS synced to Firebase";
           })
           .catch((err) => {
@@ -667,27 +671,8 @@ function monitorGlassSound() {
   const rms = Math.sqrt(sum / glassBuffer.length);
   const level = Math.min(100, Math.round(rms * 250));
 
- if (level > 35 && Date.now() - glassLastEvent > 5000) {
-  glassLastEvent = Date.now();
-
-  glassMessage.textContent =
-    "LOUD SOUND DETECTED!";
-
-  if (monitoringActive) {
-    startCountdown();
-  } else {
-    glassMessage.textContent =
-      "Sound detected. Start monitoring first.";
-  }
-
-} else if (Date.now() - glassLastEvent < 2000) {
-  glassMessage.textContent =
-    "POSSIBLE LOUD SOUND DETECTED (DEMO ONLY).";
-
-} else {
-  glassMessage.textContent =
-    "Microphone active. Sound level: " + level + "%";
-}
+glassMessage.textContent =
+  "Microphone active. Sound level: " + level + "%";
 
   glassCheckFrame = requestAnimationFrame(monitorGlassSound);
 }
