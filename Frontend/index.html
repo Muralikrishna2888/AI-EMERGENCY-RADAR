@@ -329,7 +329,7 @@ try {
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
   import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { getDatabase, ref, push, set, onValue, get } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+import { getDatabase, ref, push, set, onValue, get, remove } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
   
   const firebaseConfig = {
     apiKey: "AIzaSyDAOcO7T0wsIysBAQtli_Zu08aNERp5Kt4",
@@ -351,6 +351,7 @@ import { getDatabase, ref, push, set, onValue, get } from "https://www.gstatic.c
   window.fbSet = set;
   window.fbOnValue = onValue;
   window.fbGet = get;
+  window.fbRemove = remove;
   
 window.firebaseReady = signInAnonymously(auth)
   .then(() => {
