@@ -470,8 +470,11 @@ function startCountdown(source = "manual") {
     if (countdown > 0) {
 
       detectionMessage.textContent =
-        "TEST SOS in " + countdown +
-        " seconds. Press CANCEL to stop.";
+  (source === "sound"
+    ? "EMERGENCY SOUND SOS in "
+    : "TEST SOS in ") +
+  countdown +
+  " seconds. Press CANCEL to stop.";
 
     } else {
 
@@ -482,7 +485,7 @@ function startCountdown(source = "manual") {
 const saved = saveAlert(
   source === "sound"
     ? navigator.onLine
-      ? "Emergency sound detected - demo SOS sent to Firebase"
+      ? "Emergency sound detected - demo SOS sync requested"
       : "Emergency sound detected - demo SOS saved offline, not sent"
     : navigator.onLine
       ? "Automatic demo alert - Sent to Firebase"
@@ -493,7 +496,7 @@ const saved = saveAlert(
       detectionMessage.textContent = saved
   ? source === "sound"
     ? "EMERGENCY SOUND ALERT SAVED!"
-    : "TEST ALERT SAVED LOCALLY."
+    : "EMERGENCY SOUND ALERT RECORDED."
   : "Could not save alert.";
 
     }
@@ -522,7 +525,7 @@ cancelAlert.addEventListener("click", () => {
   
 stopLiveLocationTracking();
   detectionMessage.textContent =
-    "Test alert cancelled.";
+    "Alert cancelled. No SOS sent.";
 
 });
 
