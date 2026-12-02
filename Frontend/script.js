@@ -82,9 +82,7 @@ window.addEventListener("offline", updateConnection);
 
 // ===========// SAVE ALERT // ===========
 
-function saveAlert(message) {
-  lastSentAlertTimestamp = alertData.timestamp;
- 
+function saveAlert(message) { 
   startLiveLocationTracking();
 
   const alertData = {
