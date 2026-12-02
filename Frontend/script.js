@@ -483,9 +483,11 @@ endSOS.addEventListener("click", async () => {
     });
 
     lastSentAlertKey = null;
-    lastSentAlertTimestamp = null;
+lastSentAlertTimestamp = null;
 
-    stopLiveLocationTracking();
+localStorage.removeItem("lastSentAlertKey");
+
+stopLiveLocationTracking();
 
     detectionMessage.textContent =
       "SOS ENDED. Cancellation sent.";
@@ -524,10 +526,13 @@ cancelSentSOS.addEventListener("click", async () => {
     });
 
     lastSentAlertKey = null;
-    lastSentAlertTimestamp = null;
+lastSentAlertTimestamp = null;
+localStorage.removeItem("lastSentAlertKey");
 
-    detectionMessage.textContent =
-      "SOS cancellation message sent.";
+stopLiveLocationTracking();
+
+detectionMessage.textContent =
+  "SOS cancellation message sent.";
 
   } catch (error) {
     console.error("SOS cancellation error:", error);
