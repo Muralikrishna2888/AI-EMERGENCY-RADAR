@@ -177,7 +177,7 @@ if (liveTab) {
       " | " +
       alertData.status;
 
-    if (isReceived) {
+   if (isReceived && alertData === activeLiveLocationAlert) {
       const mapLink = document.createElement("a");
 
       mapLink.textContent = "📍 VIEW LIVE LOCATION";
