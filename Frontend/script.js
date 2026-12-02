@@ -1052,11 +1052,15 @@ window.addEventListener("load", () => {
   const latestCancellation =
     cancellationAlerts[cancellationAlerts.length - 1][1];
 
-  if (
-    activeLiveLocationAlert &&
+if (
+  activeLiveLocationAlert &&
+  (
     activeLiveLocationAlert.firebaseKey ===
-      latestCancellation.referenceKey
-  ) {
+      latestCancellation.referenceKey ||
+    activeLiveLocationAlert.senderId ===
+      latestCancellation.senderId
+  )
+) {
     activeLiveLocationAlert = null;
     stopSiren();
 
