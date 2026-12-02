@@ -135,9 +135,17 @@ function saveAlert(message) {
 
 // ========// DISPLAY ALERTS // ========
 
+let liveLocationUnsubscribers = [];
+
 function showAlerts() {
 
   alertList.replaceChildren();
+  
+liveLocationUnsubscribers.forEach(unsubscribe => {
+  unsubscribe();
+});
+liveLocationUnsubscribers = [];
+  
 
   if (alerts.length === 0) {
     alertList.textContent = "No alerts yet.";
