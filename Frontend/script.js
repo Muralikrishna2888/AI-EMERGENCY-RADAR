@@ -85,66 +85,82 @@ window.addEventListener("offline", updateConnection);
 
 // ===========// SAVE ALERT // ===========
 
-function saveAlert(message) { 
+
+async function saveAlert(message) {
   startLiveLocationTracking();
 
   const alertData = {
-  type: message.includes("Emergency sound")
-  ? "EMERGENCY_SOUND_DEMO"
-  : "TEST_SOS_DEMO",
-  time: new Date().toLocaleString(),
-   timestamp: Date.now(),
-  status: message,
-  location: latestGPSLocation,
-  senderId: radarClientId
-};
- lastSentAlertTimestamp = alertData.timestamp;
-  
+    type: message.includes("Emergency sound")
+      ? "EMERGENCY_SOUND_DEMO"
+      : "TEST_SOS_DEMO",
+    time: new Date().toLocaleString(),
+    timestamp: Date.now(),
+    status: message,
+    location: latestGPSLocation,
+    senderId: radarClientId
+  };
+
+  lastSentAlertTimestamp = alertData.timestamp;
   alerts.unshift(alertData);
   alerts = alerts.slice(0, 10);
 
- if (navigator.onLine && window.firebaseReady) {
-    window.firebaseReady.then((isConnected) => {
-      if (!isConnected || !window.firebaseDB || !window.fbRef || !window.fbPush) return;
-      try {
-        const alertsRef = window.fbRef(window.firebaseDB, "demoAlerts");
-        window.fbPush(alertsRef, alertData)
-  .then((newAlertRef) => {
-    lastSentAlertKey = newAlertRef.key;
-    localStorage.setItem("lastSentAlertKey", lastSentAlertKey);
-
-    systemStatus.textContent =
-      "System: Firebase SOS synced - END SOS READY";
-  })
-  .catch((err) => {
-    console.error("Firebase write error:", err);
-    systemStatus.textContent = "System: Firebase sync failed";
-  });
-      } catch (err) {
-        console.error("Firebase error:", err);
-      }
-    });
-  }
-
   try {
-
     localStorage.setItem(
       "emergencyAlerts",
       JSON.stringify(alerts)
     );
-
     showAlerts();
+
+    if (!navigator.onLine) {
+      systemStatus.textContent = "System: Saved Offline - Not Sent";
+      return true;
+    }
+
+    if (!window.firebaseReady) {
+      throw new Error("Firebase is not initialized");
+    }
+
+    const isConnected = await window.firebaseReady;
+
+    if (
+      !isConnected ||
+      !window.firebaseDB ||
+      !window.fbRef ||
+      !window.fbPush
+    ) {
+      throw new Error("Firebase is not ready");
+    }
+
+    const alertsRef = window.fbRef(
+      window.firebaseDB,
+      "demoAlerts"
+    );
+
+    const newAlertRef = await window.fbPush(
+      alertsRef,
+      alertData
+    );
+
+    lastSentAlertKey = newAlertRef.key;
+
+    localStorage.setItem(
+      "lastSentAlertKey",
+      lastSentAlertKey
+    );
+
+    systemStatus.textContent =
+      "System: Firebase SOS synced - END SOS READY";
 
     return true;
 
   } catch (error) {
-
-    console.error("Storage error:", error);
+    console.error("SOS Send Error:", error);
+    systemStatus.textContent =
+      "System: Firebase SOS Send Failed";
     return false;
-
   }
-}
-
+      }
+    
 // ========// DISPLAY ALERTS // ========
 
 let liveLocationUnsubscribers = [];
@@ -427,7 +443,7 @@ sosButton.addEventListener("click", () => {
         timestamp: Date.now()
       };
 
-      const saved = saveAlert(
+      const saved = await saveAlert(
         navigator.onLine
           ? "Manual test - Sent to Firebase"
           : "Manual test - Saved offline, not sent"
