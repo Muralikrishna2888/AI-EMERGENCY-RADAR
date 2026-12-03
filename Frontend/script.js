@@ -1176,7 +1176,26 @@ window.addEventListener("load", () => {
       "demoAlerts"
     );
 
- 
+ window.fbOnValue(
+  liveRef,
+  (snapshot) => {
+    const data = snapshot.val() || {};
+    const entries = Object.entries(data);
+
+    if (!initialSnapshotReceived) {
+      previousAlertIds = new Set(
+        entries.map(([id]) => id)
+      );
+
+      alerts = entries
+        .map(([id, alertData]) => alertData)
+        .reverse()
+        .slice(0, 10);
+
+      showAlerts();
+      initialSnapshotReceived = true;
+      return;
+    }
 
         if (initialSnapshotReceived) {
           const newAlerts = entries.filter(
