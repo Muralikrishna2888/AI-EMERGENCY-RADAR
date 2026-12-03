@@ -898,7 +898,7 @@ function monitorGlassSound() {
   const now = Date.now();
 
 if (
-  rms > 0.20 &&
+  rms > 0.25 &&
   now - glassLastEvent > 5000
 ) {
     glassLastEvent = now;
