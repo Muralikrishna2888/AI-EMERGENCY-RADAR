@@ -42,6 +42,8 @@ let voiceActive = false;
 
 let alerts = [];
 let lastSentAlertTimestamp = null;
+let initialSnapshotReceived = false;
+let previousAlertIds = new Set();
 let lastSentAlertKey =
   localStorage.getItem("lastSentAlertKey") || null;
 try {
