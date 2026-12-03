@@ -424,7 +424,7 @@ item.style.padding = "12px";
 // =================================
 
 
-sosButton.addEventListener("click", () => {
+sosButton.addEventListener("click", async () => {
 
   if (!navigator.geolocation) {
     alert("GPS is not supported on this device.");
@@ -496,7 +496,7 @@ startDetection.addEventListener("click", () => {
 // EMERGENCY COUNTDOWN
 // =================================
 
-function startCountdown(source = "manual") {
+async function startCountdown(source = "manual") {
 
   if (!monitoringActive && source !== "sound") {
     detectionMessage.textContent = "Start monitoring first.";
@@ -537,7 +537,7 @@ function startCountdown(source = "manual") {
       clearInterval(countdownTimer);
       countdownTimer = null;
 
-      const saved = saveAlert(
+      const saved = await saveAlert(
         source === "sound"
           ? navigator.onLine
             ? "Emergency sound detected - demo SOS sync requested"
