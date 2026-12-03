@@ -900,7 +900,7 @@ function monitorGlassSound() {
   }
 
   const rms = Math.sqrt(sum / glassBuffer.length);
-  const level = Math.min(100, Math.round(rms * 250));
+  const level = Math.min(100, Math.round(rms * 500));
 
   let highFrequencyEnergy = 0;
 
