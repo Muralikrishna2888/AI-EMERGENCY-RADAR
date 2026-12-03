@@ -434,7 +434,7 @@ sosButton.addEventListener("click", async () => {
   locationStatus.textContent = "Location: Requesting GPS...";
 
   navigator.geolocation.getCurrentPosition(
-    (position) => {
+   async  (position) => {
 
       latestGPSLocation = {
         latitude: position.coords.latitude,
@@ -516,7 +516,7 @@ async function startCountdown(source = "manual") {
       ? "POSSIBLE EMERGENCY SOUND! SOS in 10 seconds."
       : "TEST EVENT DETECTED! Alert in 10 seconds.";
 
-  countdownTimer = setInterval(() => {
+  countdownTimer = setInterval(async() => {
 
     if (countdown > 0) {
       countdown--;
